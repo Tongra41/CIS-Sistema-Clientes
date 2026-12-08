@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIS Provedor - Sistema de Clientes</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#d4dce8;--surf:#dfe6f0;--pn:#edf2f8;--fg:#10244a;--in:#ffffff;--bd:#8aa0c0;--hd:#c9d8ee;--ac:#0a3a8c;--sel:#0a2f8c;--or:#f26a1b;--tb1:#0a3a8c;--tb2:#3d7bd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161d2b;--surf:#1e273a;--pn:#263147;--fg:#e1e9f8;--in:#121826;--bd:#4c6188;--hd:#2e3d5c;--ac:#8cb2f2;--sel:#2b59bf;--or:#f57b31}}
+:root[data-theme=dark]{--bg:#161d2b;--surf:#1e273a;--pn:#263147;--fg:#e1e9f8;--in:#121826;--bd:#4c6188;--hd:#2e3d5c;--ac:#8cb2f2;--sel:#2b59bf;--or:#f57b31}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.35 "Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;font-variant-numeric:tabular-nums}
+.tb{background:linear-gradient(var(--tb1),var(--tb2));color:#fff;font-weight:600;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;gap:8px;flex-wrap:wrap}
+#win.editing>.tb:nth-of-type(1){background:linear-gradient(#8f4208,#c85d10)}
+.pj-bar{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.pj-sep{opacity:.55;margin:0 3px}
+.pj-btn{background:var(--hd);color:var(--fg);border:1px solid var(--bd);padding:2px 9px;cursor:pointer;font:600 11.5px/1.2 "Segoe UI",Tahoma,Arial,sans-serif;border-radius:2px}
+.pj-btn:hover:not(:disabled){background:var(--in);color:var(--ac)}
+.pj-btn.on{background:var(--or);color:#fff;border-color:var(--ac)}
+.pj-btn:disabled{opacity:.48;cursor:default}
+#mb{display:flex;gap:2px;padding:3px 6px;background:var(--pn);border-bottom:1px solid var(--bd);position:relative;overflow-x:auto}
+#mb span{padding:4px 10px;cursor:pointer;white-space:nowrap;user-select:none;border-radius:2px}
+#mb span:hover,#mb span.on{background:var(--hd);color:var(--ac);font-weight:600}
+#dd{position:fixed;background:var(--in);border:1px solid var(--bd);box-shadow:2px 4px 10px #0004;z-index:25;display:none;min-width:195px;padding:2px 0}
+#dd div{padding:6px 14px;cursor:pointer;white-space:nowrap}
+#dd div:hover{background:var(--sel);color:#fff}
+#tool{display:flex;gap:3px;padding:4px 6px;background:var(--pn);border-bottom:1px solid var(--bd);align-items:center;overflow-x:auto}
+.tb-sep{width:1px;height:34px;background:var(--bd);margin:0 4px;flex:none;opacity:.75}
+#tool button{background:none;border:1px solid transparent;padding:4px 9px;min-width:58px;color:var(--fg);cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:2px}
+#tool button:hover:not(:disabled){border-color:var(--bd);background:var(--hd)}
+#tool button:disabled{opacity:.38;cursor:default}
+#tool button.save-ready:not(:disabled){background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+#tool i{font-style:normal;font-size:18px;line-height:1.05}
+#brand{margin-left:auto;display:flex;gap:18px;align-items:center;white-space:nowrap;padding-left:10px}
+#brand b.l{color:var(--or);font-size:23px;letter-spacing:1px}
+#brand small{display:block;color:var(--or);font-size:10px;margin-top:-3px}
+#brand .u{font-size:11.5px;line-height:1.45}
+#main{flex:1;display:flex;gap:6px;padding:6px;min-height:0;background:var(--bg)}
+#side{width:240px;flex:none;background:var(--in);border:1px solid var(--bd);display:flex;flex-direction:column}
+#tree{overflow:auto;flex:1;padding:6px}
+#tree .g{color:var(--ac);font-weight:600;cursor:pointer;padding:3px 2px;user-select:none}
+#tree .g:hover{background:var(--hd);border-radius:2px}
+#tree .it{padding:2px 4px 2px 24px;cursor:pointer;color:var(--ac);border-radius:2px}
+#tree .it:hover{background:var(--hd);text-decoration:underline}
+#tree .it.on{background:var(--sel);color:#fff}
+#win{flex:1;display:flex;flex-direction:column;border:1px solid var(--bd);background:var(--surf);min-width:0}
+#tabs{display:flex;gap:2px;padding:8px 8px 0;overflow-x:auto;background:var(--surf)}
+#tabs span{padding:6px 14px;border:1px solid var(--bd);border-bottom:0;background:var(--hd);cursor:pointer;white-space:nowrap;border-radius:3px 3px 0 0}
+#tabs span:hover:not(.on){background:var(--pn)}
+#tabs span.on{background:var(--pn);font-weight:600;color:var(--ac)}
+#body{flex:1;overflow:auto;padding:10px;border-top:1px solid var(--bd);background:var(--pn)}
+fieldset{border:1px solid var(--bd);margin:0 0 10px;padding:0 10px 8px;background:var(--surf);border-radius:2px}
+legend{width:calc(100% + 20px);margin:0 -10px 6px;padding:3px 9px;background:var(--hd);color:var(--ac);font-weight:600;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:8px}
+button.leg-b{background:var(--in);color:var(--fg);border:1px solid var(--bd);padding:2px 8px;cursor:pointer;font:600 11px/1.2 "Segoe UI",Tahoma,Arial,sans-serif;border-radius:2px;white-space:nowrap}
+button.leg-b:hover:not(:disabled){background:var(--sel);color:#fff}
+button.leg-b:disabled{opacity:.45;cursor:default}
+.r{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.r label{white-space:nowrap;font-weight:500}
+.r .f{flex:1;min-width:120px}
+input,select,textarea{background:var(--in);color:var(--fg);border:1px solid var(--bd);padding:4px 7px;font:inherit;min-width:0;border-radius:2px}
+input:disabled,select:disabled,textarea:disabled{background:var(--pn);color:var(--fg);opacity:.9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sel);outline-offset:-1px}
+.w1{width:132px}.w2{width:205px}
+button.b{background:var(--hd);color:var(--fg);border:1px solid var(--bd);padding:4px 12px;cursor:pointer;font:inherit;border-radius:2px;white-space:nowrap}
+button.b:hover:not(:disabled){background:var(--bd)}
+button.b:disabled{opacity:.45;cursor:default}
+button.del-at{background:var(--pn);color:#b91c1c;border:1px solid var(--bd);padding:1px 6px;cursor:pointer;font:700 11px/1.1 "Segoe UI",Tahoma,Arial,sans-serif;border-radius:2px}
+button.del-at:hover:not(:disabled){background:#c0392b;color:#fff;border-color:#962d22}
+button.del-at:disabled{opacity:.4;cursor:default}
+table{border-collapse:collapse;width:100%;background:var(--in)}
+th{background:var(--hd);text-align:left;font-weight:600;padding:4px 7px;border:1px solid var(--bd);color:var(--fg)}
+td{padding:4px 7px;border:1px solid var(--bd);vertical-align:middle}
+td.num,th.num{text-align:right}
+tr.s td{background:var(--sel);color:#fff}
+tr.s button.del-at{background:var(--in);color:#b91c1c}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--hd)}
+tbody tr.s:hover td{background:var(--sel)}
+.ucs{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap;justify-content:space-between}
+.ucs-left{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.ucs-left span{padding:5px 12px;border:1px solid var(--bd);border-bottom:0;background:var(--hd);cursor:pointer;border-radius:3px 3px 0 0}
+.ucs-left span.on{background:var(--surf);font-weight:600;color:var(--ac)}
+.ucs-acts{display:flex;gap:5px;align-items:center;padding-bottom:3px}
+.sc{max-height:132px;overflow:auto;border:1px solid var(--bd);background:var(--in)}
+.bot{display:grid;grid-template-columns:1.4fr 1.1fr 1fr;gap:8px;margin-top:8px}
+.bot fieldset{margin:0;background:var(--pn)}
+.bot input,.bot select{width:100%}
+.bot .r{flex-wrap:nowrap}
+.bot .r label{width:116px;flex:none}
+.ok{color:#1a9a3a;font-size:18px;line-height:1;margin-right:6px;display:inline-flex;align-items:center}
+.ok.x{color:#c0392b}
+.sd-pill{font-size:11.5px;padding:4px 7px;border:1px solid var(--bd);background:var(--in);border-radius:2px;margin-top:4px;line-height:1.35}
+.sd-pill b{color:var(--ac)}
+#st{display:flex;gap:16px;padding:4px 10px;background:var(--pn);border-top:1px solid var(--bd);font-size:11.5px;overflow:hidden;white-space:nowrap}
+#st .g{flex:1}
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:30;padding:10px}
+.ov.pop{z-index:50}
+.md{background:var(--pn);border:1px solid var(--bd);width:min(860px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 10px 28px #0008;border-radius:2px}
+.md.pop-md{width:min(430px,100%);box-shadow:0 12px 32px #000a}
+.md.pop-md .tb.err{background:linear-gradient(#8f1d14,#c93428)}
+.md.pop-md .tb.info{background:linear-gradient(var(--tb1),var(--tb2))}
+.pop-body{display:flex;align-items:center;gap:14px;padding:8px 4px;font-size:13.5px;line-height:1.45}
+.pop-ico{font-size:26px;line-height:1;flex:none}
+.md .c{padding:12px;overflow:auto;background:var(--surf)}
+.md .ft{padding:8px 12px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--bd);flex-wrap:wrap;background:var(--pn)}
+.tag{display:inline-block;padding:1px 7px;border:1px solid var(--bd);background:var(--hd);font-size:11px;font-weight:600;border-radius:2px}
+.boxn{border:1px solid var(--bd);background:var(--in);padding:7px 9px;margin-top:6px;max-height:150px;overflow:auto;font-size:12px;border-radius:2px}
+.viab{border:1px solid var(--bd);background:var(--in);padding:8px 10px;margin-top:6px;font-size:12.5px;line-height:1.45;border-radius:2px}
+.viab.ok{border-left:5px solid #1a9a3a;color:var(--fg);font-size:12.5px;margin-right:0}
+.viab.warn{border-left:5px solid #d97706}
+.viab.no{border-left:5px solid #c0392b}
+.hint{font-size:11.5px;opacity:.85;margin-top:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px}
+.kpi{border:1px solid var(--bd);background:var(--in);padding:8px 10px;border-radius:2px}
+.kpi small{display:block;opacity:.8}
+.kpi b{font-size:15.5px;color:var(--ac)}
+.pal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}
+.pal-card{border:1px solid var(--bd);background:var(--in);padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:2px}
+.pal-card:hover{background:var(--hd)}
+.pal-card.on{outline:2px solid var(--ac);background:var(--hd)}
+.pal-sw{width:28px;height:28px;border:1px solid #0004;flex:none;border-radius:2px}
+@media(max-width:980px){#side{display:none}.bot{grid-template-columns:1fr}#brand .u{display:none}}
+@page{margin:10mm}
+@media print{body.pf>*:not(.ov){display:none!important}body.pf .ov{position:static;background:none;padding:0;display:block}body.pf .md{box-shadow:none;border:0;max-height:none;width:100%}body.pf .md>.tb,body.pf .md .ft{display:none}#mb,#tool,#side,#tabs,#st,.pj-bar{display:none!important}body{overflow:visible;height:auto;background:#fff;color:#000}tr{break-inside:avoid}}
+.inv{padding:10px;border:1px solid #000;background:#fff;color:#000;font-size:11.5px;break-inside:avoid}
+.inv table,.inv td{background:#fff!important;color:#000!important;border-color:#777!important}
+.inv th{background:#e4e4e4!important;color:#000!important;border-color:#777!important}
+.inv td,.inv th{padding:2px 5px}
+.inv svg{display:block}
+.inv .kpi{background:#fff!important;color:#000!important;border-color:#777!important}
+.inv .kpi b{color:#000!important}
+.lk{opacity:.45}
+#body.lkb>:not(#nacc){display:none!important}
+#body.lkb #nacc{display:block!important}
+</style></head><body>
+<div class="tb"><span>CIS - Sistema de Clientes — Provedor de Internet</span><span style="font-size:11px;opacity:.9">Ambiente Local</span></div>
+<div id="mb"></div><div id="dd"></div>
+<div id="tool"></div>
+<div id="main">
+<div id="side"><div class="tb">Menu Principal</div><div id="tree"></div></div>
+<div id="win"><div class="tb"><span>Cadastro de Cliente <small id="modeL" style="font-weight:400"></small></span><div class="pj-bar"><button type="button" class="pj-btn" id="btnPrev" title="Cliente anterior">◀ Anterior</button><button type="button" class="pj-btn" id="btnNext" title="Próximo cliente">Próximo ▶</button><span class="pj-sep">|</span><button type="button" class="pj-btn" id="btnPF" title="Selecionar modo Pessoa Física">👤 Pessoa Física</button><button type="button" class="pj-btn" id="btnPJ" title="Selecionar modo Pessoa Jurídica">🏢 Pessoa Jurídica</button></div></div>
+<div id="tabs"></div>
+<div id="body"><div id="nacc" style="display:none;padding:24px;font-size:15px">🔒 Seu perfil não tem acesso ao módulo Cadastro.</div>
+<div data-t="0 1 2 3 4"><fieldset data-t="0"><legend>Identificação</legend>
+<div class="r"><label>Código do Cliente:</label><input id="cod" class="w1" disabled><label>Situação:</label><select id="sit"><option>ATIVO</option><option>INATIVO</option><option>SUSPENSO</option></select><label>Tipo de Pessoa:</label><select id="tipo" class="f"><option>Pessoa Física</option><option>Pessoa Jurídica</option></select></div>
+<div class="r"><label id="lcpf">CPF:</label><input id="cpf" class="w2" maxlength="18"><label id="lrg">RG:</label><input id="rg" class="f"><label id="lorg">Órgão Emissor:</label><input id="org" class="w1"></div>
+<div class="r"><label id="lnome">Nome:</label><input id="nome" class="f"></div>
+<div class="r" id="rowPJ" style="display:none"><label>Nome Fantasia:</label><input id="fantasia" class="f" placeholder="Nome fantasia da empresa"><label id="lresp">Responsável Legal *:</label><input id="resp" class="f" placeholder="Sócio / representante legal (obrigatório)"></div>
+<div class="r" id="rowMae"><label id="lmae">Nome da Mãe:</label><input id="mae" class="f"></div>
+<div class="r"><label id="lnasc">Data de Nascimento:</label><input id="nasc" type="date"><label>E-mail:</label><input id="email" class="f"></div></fieldset>
+<fieldset data-t="0 1"><legend>Endereço</legend>
+<div class="r"><label>CEP:</label><input id="cep" class="w1" maxlength="9"><button class="b" type="button" id="cepB" title="Buscar CEP">🔍 Buscar</button><label>Logradouro:</label><input id="log" class="f"><label>Número:</label><input id="num" style="width:80px"><label>Complemento:</label><input id="comp" class="w1"></div>
+<div class="r"><label>Bairro:</label><input id="bairro" class="f"><label>Cidade:</label><input id="cidade" class="f"><label>UF:</label><select id="uf"></select></div></fieldset>
+<fieldset data-t="0 2 3"><legend>Dados de Contato</legend>
+<div class="r"><label>Telefone Residencial:</label><input id="tres" class="w1"><label>Telefone Comercial:</label><input id="tcom" class="w1"><label>Celular:</label><input id="cel" class="w1"><label>Fax:</label><input id="fax" class="w1"></div></fieldset></div>
+<div data-t="0 4" id="ucbox"><div class="ucs"><div class="ucs-left"><span class="on">Contratos</span></div><div class="ucs-acts"><button class="b" type="button" id="addUc">+ Contrato</button><button class="b" type="button" id="delUc">− Contrato</button></div></div>
+<div class="sc"><table><thead><tr><th>Contrato</th><th>Plano</th><th>Tecnologia</th><th>Velocidade</th><th>Situação</th><th>Ativação</th><th class="num">Mensalidade</th></tr></thead><tbody id="ucT"></tbody></table></div>
+<div class="bot">
+<fieldset><legend><span>Últimos Atendimentos</span><button type="button" class="leg-b" id="clrAtEnc" title="Limpar todos os atendimentos encerrados deste cliente">Limpar Encerrados</button></legend><div class="sc" style="margin-top:4px;max-height:148px"><table><thead><tr><th>Protocolo</th><th>Data</th><th>Assunto</th><th>Área</th><th>Prazo</th><th>Status</th><th style="width:36px;text-align:center" title="Limpar atendimento">Ação</th></tr></thead><tbody id="atT"></tbody></table></div></fieldset>
+<fieldset><legend><span>Dados do Contrato</span><button type="button" class="leg-b" id="btnServDesc" title="Adicionar ou visualizar serviços adicionais e descontos do contrato">Serviços &amp; Descontos</button></legend>
+<div class="r"><label>Plano:</label><select id="d-pla"></select></div>
+<div class="r"><label>Serial ONU:</label><input id="d-med"></div>
+<div class="r"><label>Endereço IP:</label><input id="d-lei"></div>
+<div class="r"><label>Tráfego (GB):</label><input id="d-con" inputmode="numeric"></div>
+<div class="r"><label>Valor Plano (R$):</label><input id="d-fp"></div>
+<div id="d-sd-res" class="sd-pill"></div>
+</fieldset>
+<fieldset><legend>Situação do Contrato</legend>
+<div class="r"><label>Status:</label><div style="display:flex;align-items:center;flex:1;min-width:0"><span id="uSitIco"></span><select id="d-sit"><option>ATIVO</option><option>SUSPENSO</option><option>BLOQUEADO</option><option>CANCELADO</option></select></div></div>
+<div class="r"><label>Fidelidade:</label><select id="d-cat"><option>Sem fidelidade</option><option>12 meses</option><option>24 meses</option><option>36 meses</option></select></div>
+<div class="r"><label>Cobrança:</label><select id="d-tar"><option>Boleto</option><option>PIX</option><option>Cartão</option><option>Débito Automático</option></select></div>
+</fieldset>
+</div></div>
+<fieldset data-t="5"><legend>Histórico de alterações</legend><div class="sc" style="max-height:60vh"><table><thead><tr><th>Data/Hora</th><th>Usuário</th><th>Ação</th></tr></thead><tbody id="hiT"></tbody></table></div></fieldset>
+<fieldset data-t="6"><legend>Observações</legend><textarea id="obs" rows="10" style="width:100%;margin:6px 0"></textarea></fieldset>
+</div></div></div>
+<input type="file" id="jsonFile" accept=".json,application/json" style="display:none">
+<div id="st"><span>CIS - Sistema de Clientes v2.8.0</span><span class="g" id="msg">Pronto</span><span>Banco de Dados: Strong_provedor</span><span>Servidor: 192.168.1.10</span><span id="clk"></span></div>
+<script>
+const $=id=>document.getElementById(id),pad=(n,l=2)=>String(n).padStart(l,'0');
+const T=[["Cadastro",["Cliente","Pessoa Física","Pessoa Jurídica","Contratos","Endereço","Telefones","Contato","Busca de CEP"]],["Atendimento",["Abrir Atendimento","Consultar Protocolo","Histórico","Pendências"]],["Serviços",["Instalação","Suporte Técnico","Mudança de Plano","Mudança de Endereço","Cancelamento"]],["Ordem de Serviço",["Abrir OS","Consultar OS","Programação","Execução","Encerramento"]],["Faturamento",["Contas","Faturas","Histórico","Negociação"]],["Financeiro",["Pagamentos","Débitos","Recebimentos"]],["Relatórios",["Gerenciais","Operacionais"]],["Administração",["Usuários","Perfis","Permissões","CTOs e Faixas de CEP","Catálogo de Serviços e Descontos","Cor do Sistema","Auditoria","Exportar Backup JSON","Importar Backup JSON"]]];
+const TABS=["Dados Cadastrais","Endereço","Telefones","Contatos","Contratos","Histórico","Observações"];
+const UFS="AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+const hoje=()=>{const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()};
+const now=()=>hoje()+' '+pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+const uc=(n,d,c,t,s,dt,m,l,co,fp,cat,tar,servs=[],descs=[])=>({uc:n,desc:d,classe:c,tensao:t,sit:s,data:dt,med:m,lei:l,con:co,fp:fp,cat:cat,tar:tar,servs:servs,descs:descs});
+const PL=[['FIBRA 100 MEGA','FIBRA','100 Mbps','79,90'],['FIBRA 300 MEGA','FIBRA','300 Mbps','99,90'],['FIBRA 500 MEGA','FIBRA','500 Mbps','129,90'],['FIBRA 1 GIGA','FIBRA','1 Gbps','199,90'],['RÁDIO 30 MEGA','RÁDIO','30 Mbps','89,90'],['EMPRESARIAL 500 MEGA','FIBRA','500 Mbps','249,90']];
+const PLOPT=()=>PL.map(p=>`<option>${p[0]}</option>`).join('');
+$('d-pla').innerHTML=PLOPT();
+
+const DEF_SERV_CATALOGO=[
+  {nome:'IP Fixo Público',valor:29.90},
+  {nome:'Roteador Wi-Fi 6 em Comodato',valor:19.90},
+  {nome:'Ponto Adicional Mesh',valor:24.90},
+  {nome:'Suporte Técnico Prioritário 24h',valor:15.00},
+  {nome:'Pacote Segurança & Antivírus',valor:12.90},
+  {nome:'Serviço Adicional Avulso',valor:0}
+];
+
+const DEF_DESC_CATALOGO=[
+  {nome:'Desconto Fidelidade 12 meses',tipo:'valor',valor:10.00},
+  {nome:'Desconto Débito Automático',tipo:'valor',valor:5.00},
+  {nome:'Desconto Pontualidade (10%)',tipo:'perc',valor:10},
+  {nome:'Desconto Promocional 3 meses (15%)',tipo:'perc',valor:15},
+  {nome:'Desconto Cortesia / Retenção',tipo:'valor',valor:20.00},
+  {nome:'Desconto Avulso',tipo:'valor',valor:0}
+];
+
+const r2=v=>Math.round(v*100)/100;
+const parseVal=v=>r2(parseFloat(String(v||'').replace(/[^\d,.-]/g,'').replace(',','.'))||0);
+
+let SERV_CATALOGO=(()=>{try{const x=JSON.parse(localStorage.getItem('cis_serv_cat'));return Array.isArray(x)&&x.length?x.map(i=>({nome:String(i.nome||'').trim(),valor:Math.max(0,parseVal(i.valor))})):JSON.parse(JSON.stringify(DEF_SERV_CATALOGO))}catch(e){return JSON.parse(JSON.stringify(DEF_SERV_CATALOGO))}})();
+let DESC_CATALOGO=(()=>{try{const x=JSON.parse(localStorage.getItem('cis_desc_cat'));return Array.isArray(x)&&x.length?x.map(i=>({nome:String(i.nome||'').trim(),tipo:i.tipo==='perc'?'perc':'valor',valor:Math.max(0,parseVal(i.valor))})):JSON.parse(JSON.stringify(DEF_DESC_CATALOGO))}catch(e){return JSON.parse(JSON.stringify(DEF_DESC_CATALOGO))}})();
+function saveCatalogo(){try{localStorage.setItem('cis_serv_cat',JSON.stringify(SERV_CATALOGO));localStorage.setItem('cis_desc_cat',JSON.stringify(DESC_CATALOGO))}catch(e){}}
+
+const AREAS_TRAT=['Atendimento N1','Suporte Técnico / Campo','Rede / FTTH / CTO','Faturamento / Cobrança','Retenção / Cancelamento','Comercial / Planos','Administração'];
+
+const PALETAS={
+  azul:{nome:'Azul Clássico',bg:'#d4dce8',surf:'#dfe6f0',pn:'#edf2f8',fg:'#10244a',in:'#ffffff',bd:'#8aa0c0',hd:'#c9d8ee',ac:'#0a3a8c',sel:'#0a2f8c',or:'#f26a1b',tb1:'#0a3a8c',tb2:'#3d7bd6'},
+  verde:{nome:'Esmeralda Provedor',bg:'#cedfd8',surf:'#dceae4',pn:'#ebf4f0',fg:'#0e2e23',in:'#ffffff',bd:'#7ea898',hd:'#c4ddd2',ac:'#0b6b4b',sel:'#08533a',or:'#e07a16',tb1:'#0b6b4b',tb2:'#269b74'},
+  grafite:{nome:'Grafite / Âmbar',bg:'#d5d8df',surf:'#e2e5ec',pn:'#f0f2f6',fg:'#1e222b',in:'#ffffff',bd:'#9aa0ae',hd:'#d0d4de',ac:'#2c3545',sel:'#1c2330',or:'#d96b14',tb1:'#2c3545',tb2:'#53627a'},
+  vinho:{nome:'Vinho / Ouro',bg:'#dfd2d6',surf:'#ece0e4',pn:'#f7eff1',fg:'#36121c',in:'#ffffff',bd:'#b88c98',hd:'#ead4da',ac:'#7c1d36',sel:'#5e1327',or:'#c98a12',tb1:'#7c1d36',tb2:'#ad3353'}
+};
+let corAtual=(()=>{try{const k=localStorage.getItem('cis_cor_tema');return PALETAS[k]?k:'azul'}catch(e){return 'azul'}})();
+function setCorTema(k,avisar){
+  if(!PALETAS[k])k='azul';
+  corAtual=k;
+  const p=PALETAS[k],r=document.documentElement.style;
+  ['bg','surf','pn','fg','in','bd','hd','ac','sel','or','tb1','tb2'].forEach(prop=>r.setProperty('--'+prop,p[prop]));
+  try{localStorage.setItem('cis_cor_tema',k)}catch(e){}
+  alog('Cor do sistema alterada para '+p.nome);
+  if(avisar)toast('Cor do sistema alterada para '+p.nome+'.');
+}
+function abrirSeletorCor(){
+  if(!isAdmin())return toast('Acesso restrito ao perfil ADMIN para alterar a cor do sistema.',1);
+  const o=modal('Cor do Sistema — Administração',
+    `<p class="hint">Escolha a paleta visual do sistema (salva automaticamente neste navegador):</p>
+     <div class="pal-grid">${Object.entries(PALETAS).map(([k,p])=>`
+       <div class="pal-card ${k===corAtual?'on':''}" data-k="${k}">
+         <span class="pal-sw" style="background:linear-gradient(${p.tb1},${p.tb2})"></span>
+         <div><b>${esc(p.nome)}</b><div style="font-size:11px;opacity:.8">Destaque: ${esc(p.or)}</div></div>
+       </div>`).join('')}</div>`,
+    [['Fechar']]);
+  o.querySelectorAll('.pal-card[data-k]').forEach(el=>{
+    el.onclick=()=>{
+      setCorTema(el.dataset.k,false);
+      o.querySelectorAll('.pal-card').forEach(c=>c.classList.toggle('on',c.dataset.k===el.dataset.k));
+    };
+  });
+}
+
+const DEF_USERS=[
+  {login:'admin',nome:'Administrador do Sistema',senha:'admin123',perfil:'ADMIN',ativo:true},
+  {login:'jsilva',nome:'João Silva (Atendimento)',senha:'1234',perfil:'ATENDIMENTO',ativo:true},
+  {login:'suporte1',nome:'Carlos Mendes (Campo)',senha:'1234',perfil:'SUPORTE',ativo:true},
+  {login:'fin1',nome:'Mariana Costa (Financeiro)',senha:'1234',perfil:'FINANCEIRO',ativo:true}
+];
+const MODS=['Cadastro','Atendimento','Ordem de Serviço','Faturamento','Financeiro','Relatórios','Administração'];
+const NIVEIS=['Sem acesso','Consulta','Total'];
+const DEF_PERMS={
+  ADMIN:{Cadastro:'Total',Atendimento:'Total','Ordem de Serviço':'Total',Faturamento:'Total',Financeiro:'Total',Relatórios:'Total',Administração:'Total'},
+  ATENDIMENTO:{Cadastro:'Consulta',Atendimento:'Total','Ordem de Serviço':'Consulta',Faturamento:'Consulta',Financeiro:'Consulta',Relatórios:'Consulta',Administração:'Sem acesso'},
+  SUPORTE:{Cadastro:'Consulta',Atendimento:'Total','Ordem de Serviço':'Total',Faturamento:'Sem acesso',Financeiro:'Sem acesso',Relatórios:'Consulta',Administração:'Sem acesso'},
+  FINANCEIRO:{Cadastro:'Consulta',Atendimento:'Consulta','Ordem de Serviço':'Sem acesso',Faturamento:'Total',Financeiro:'Total',Relatórios:'Total',Administração:'Sem acesso'}
+};
+
+const DEF_CTOS=[
+  {cod:'CTO-80020-01',tec:'FIBRA',regiao:'CENTRO',cap:16,ocup:11,dist:95},
+  {cod:'CTO-80410-02',tec:'FIBRA',regiao:'BATEL',cap:16,ocup:16,dist:160},
+  {cod:'CTO-81010-01',tec:'FIBRA',regiao:'PORTÃO',cap:16,ocup:9,dist:120},
+  {cod:'POP-RADIO-01',tec:'RÁDIO',regiao:'REGIÃO METROPOLITANA',cap:24,ocup:12,dist:450}
+];
+const DEF_FAIXAS=[
+  {ini:'80000-000',fim:'80299-999',cidade:'CURITIBA',uf:'PR',tec:'FIBRA',cto:'CTO-80020-01'},
+  {ini:'80400-000',fim:'80499-999',cidade:'CURITIBA',uf:'PR',tec:'FIBRA',cto:'CTO-80410-02'},
+  {ini:'81000-000',fim:'81299-999',cidade:'CURITIBA',uf:'PR',tec:'FIBRA',cto:'CTO-81010-01'},
+  {ini:'83000-000',fim:'83099-999',cidade:'SÃO JOSÉ DOS PINHAIS',uf:'PR',tec:'RÁDIO',cto:'POP-RADIO-01'}
+];
+
+let USERS=(()=>{try{const x=JSON.parse(localStorage.getItem('cis_users'));return Array.isArray(x)&&x.length?x:DEF_USERS}catch(e){return DEF_USERS}})();
+let PERMS=(()=>{try{const x=JSON.parse(localStorage.getItem('cis_perms'));return x&&typeof x==='object'?{...DEF_PERMS,...x}:DEF_PERMS}catch(e){return DEF_PERMS}})();
+function saveUsers(){try{localStorage.setItem('cis_users',JSON.stringify(USERS))}catch(e){}}
+function savePerms(){try{localStorage.setItem('cis_perms',JSON.stringify(PERMS))}catch(e){}}
+
+const dg=s=>String(s||'').replace(/\D/g,'');
+function mCep(v){v=dg(v).slice(0,8);return v.length>5?v.slice(0,5)+'-'+v.slice(5):v}
+
+let CTOS=(()=>{try{const x=JSON.parse(localStorage.getItem('cis_ctos'));return Array.isArray(x)&&x.length?x:JSON.parse(JSON.stringify(DEF_CTOS))}catch(e){return JSON.parse(JSON.stringify(DEF_CTOS))}})();
+let FAIXAS=(()=>{try{const x=JSON.parse(localStorage.getItem('cis_cep_faixas'));return Array.isArray(x)&&x.length?x:JSON.parse(JSON.stringify(DEF_FAIXAS))}catch(e){return JSON.parse(JSON.stringify(DEF_FAIXAS))}})();
+function saveRede(){try{localStorage.setItem('cis_ctos',JSON.stringify(CTOS));localStorage.setItem('cis_cep_faixas',JSON.stringify(FAIXAS))}catch(e){}}
+
+const SEED=[
+{cod:'0001234567',sit:'ATIVO',tipo:'Pessoa Física',cpf:'529.982.247-25',rg:'12.345.678-9',org:'SSP/PR',nome:'JOÃO DA SILVA',fantasia:'',resp:'',mae:'MARIA APARECIDA DA SILVA',nasc:'1985-03-15',email:'joao@email.com',cep:'80020-000',log:'RUA XV DE NOVEMBRO',num:'1250',comp:'APTO 12',bairro:'CENTRO',cidade:'CURITIBA',uf:'PR',tres:'(41) 3333-3333',tcom:'(41) 3222-2222',cel:'(41) 99999-9999',fax:'(41) 3333-4444',obs:'',
+ucs:[
+  uc('10000001','FIBRA 300 MEGA','FIBRA','300 Mbps','ATIVO','10/01/2024','ZTEG-C3A1F002','100.64.12.34','412','99,90','12 meses','Boleto',[{nome:'Roteador Wi-Fi 6 em Comodato',valor:19.90}],[{nome:'Desconto Fidelidade 12 meses',tipo:'valor',valor:10.00}]),
+  uc('10000002','FIBRA 500 MEGA','FIBRA','500 Mbps','ATIVO','15/06/2024','ZTEG-C3A1F117','100.64.18.77','860','129,90','12 meses','PIX',[],[]),
+  uc('10000003','RÁDIO 30 MEGA','RÁDIO','30 Mbps','ATIVO','20/08/2024','UBNT-7788AA21','100.72.5.9','95','89,90','Sem fidelidade','Cartão',[],[])
+],
+atend:[
+  {p:'202400123456',d:'15/09/2024',uc:'10000001',prio:'Alta',a:'Sem conexão com a internet',area:'Suporte Técnico / Campo',prazo:'16/09/2024',s:'Encerrado',rel:'Cliente relatou LED LOS piscando na ONU. Técnico realizou reencaixe de conector APC.',notas:['15/09/2024 09:10 — Protocolo aberto por jsilva','15/09/2024 14:20 — Normalizado após visita técnica']},
+  {p:'202400987654',d:'10/08/2024',uc:'10000002',prio:'Normal',a:'Solicitação de instalação',area:'Rede / FTTH / CTO',prazo:'12/08/2024',s:'Encerrado',rel:'Ativação de segundo ponto fibra.',notas:['10/08/2024 11:00 — Instalação concluída']},
+  {p:'202400456789',d:'02/07/2024',uc:'10000001',prio:'Normal',a:'Mudança de plano',area:'Comercial / Planos',prazo:'',s:'Encerrado',rel:'Upgrade de 100 Mega para 300 Mega.',notas:[]}
+],
+os:[{num:'OS-000101',d:'15/09/2024',ag:'15/09/2024',uc:'10000001',tipo:'Suporte Técnico',tec:'Carlos Mendes',s:'Encerrada',desc:'Verificar sinal óptico e conector na caixa terminal.',laudo:'Conector refeito, sinal estabilizado em -18.4 dBm.'}],
+hist:[{h:'26/09/2002 14:37',u:'jsilva',a:'Cadastro criado'}]},
+{cod:'0001234568',sit:'ATIVO',tipo:'Pessoa Física',cpf:'111.444.777-35',rg:'9.876.543-2',org:'SSP/PR',nome:'ANA PAULA SOUZA',fantasia:'',resp:'',mae:'LUCIA SOUZA',nasc:'1992-07-02',email:'ana@email.com',cep:'80410-000',log:'AV. SETE DE SETEMBRO',num:'800',comp:'',bairro:'BATEL',cidade:'CURITIBA',uf:'PR',tres:'',tcom:'',cel:'(41) 98888-7777',fax:'',obs:'',
+ucs:[uc('10000004','FIBRA 100 MEGA','FIBRA','100 Mbps','ATIVO','03/03/2024','HUAW-5511B003','100.64.30.2','210','79,90','12 meses','Boleto',[],[])],
+atend:[{p:'202400555001',d:'20/09/2024',uc:'10000004',prio:'Normal',a:'Segunda via de fatura',area:'Faturamento / Cobrança',prazo:'22/09/2024',s:'Aberto',rel:'Cliente solicitou envio da fatura atualizada por e-mail.',notas:['20/09/2024 16:05 — Protocolo registrado']}],
+os:[{num:'OS-000102',d:'21/09/2024',ag:'23/09/2024',uc:'10000004',tipo:'Mudança de Plano',tec:'Rafael Lima',s:'Programada',desc:'Upgrade solicitado para FIBRA 300 MEGA e troca de roteador Wi-Fi 6.',laudo:''}],
+hist:[]},
+{cod:'0001234569',sit:'SUSPENSO',tipo:'Pessoa Jurídica',cpf:'12.345.678/0001-95',rg:'',org:'',nome:'MERCADO BOM PREÇO LTDA',fantasia:'MERCADO BOM PREÇO',resp:'ROBERTO ALMEIDA',mae:'',nasc:'',email:'contato@bompreco.com',cep:'81010-000',log:'RUA DAS FLORES',num:'45',comp:'LOJA 1',bairro:'PORTÃO',cidade:'CURITIBA',uf:'PR',tres:'',tcom:'(41) 3555-1000',cel:'',fax:'',obs:'Débito em negociação.',
+ucs:[uc('10000005','EMPRESARIAL 500 MEGA','FIBRA','500 Mbps','SUSPENSO','12/12/2023','ZTEG-C3A1F900','200.150.10.4','2300','249,90','24 meses','Boleto',[{nome:'IP Fixo Público',valor:29.90}],[{nome:'Desconto Pontualidade (10%)',tipo:'perc',valor:10}])],
+atend:[],os:[],hist:[]}
+];
+
+let L,cur=0,w,mode='v',ucS=0,tab=0,logA=[];
+try{L=JSON.parse(localStorage.getItem('cis_cli2'))}catch(e){}
+if(!Array.isArray(L)||!L.length)L=cp(SEED);
+L.forEach(c=>(c.ucs||[]).forEach(u=>{if(!Array.isArray(u.servs))u.servs=[];if(!Array.isArray(u.descs))u.descs=[]}));
+function save(){try{localStorage.setItem('cis_cli2',JSON.stringify(L))}catch(e){}}
+function cp(o){return JSON.parse(JSON.stringify(o))}
+const F=["cod","sit","tipo","cpf","rg","org","nome","fantasia","resp","mae","nasc","email","cep","log","num","comp","bairro","cidade","uf","tres","tcom","cel","fax","obs"];
+$('uf').innerHTML=UFS.map(u=>`<option>${u}</option>`).join('');
+
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function modal(title,html,btns,opts){
+  const o=document.createElement('div');o.className='ov'+(opts&&opts.pop?' pop':'');
+  const tbCls=opts&&opts.pop?(opts.err?'tb err':'tb info'):'tb';
+  o.innerHTML=`<div class="md${opts&&opts.pop?' pop-md':''}"><div class="${tbCls}"><span>${title}</span></div><div class="c">${html}</div><div class="ft"></div></div>`;
+  const ft=o.querySelector('.ft');
+  let onKey=null;
+  const close=()=>{
+    if(onKey)document.removeEventListener('keydown',onKey,true);
+    o.remove();
+  };
+  (btns||[['Fechar']]).forEach(([t,f])=>{const b=document.createElement('button');b.className='b';b.type='button';b.textContent=t;b.onclick=()=>{if(!f||f(o)!==false)close()};ft.appendChild(b)});
+  if(opts&&opts.pop){
+    onKey=e=>{
+      if(e.key==='Enter'||e.key==='Escape'){
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    };
+    document.addEventListener('keydown',onKey,true);
+  }
+  document.body.appendChild(o);
+  const focusEl=(opts&&opts.pop)?o.querySelector('.ft button'):o.querySelector('input,select,textarea,.ft button');
+  if(focusEl)focusEl.focus();
+  o.close=close;return o
+}
+function toast(m,e){
+  const msg=String(m??'');
+  $('msg').textContent=msg;
+  const isErr=!!e;
+  const titulo=isErr?'⚠️ Aviso de Erro — CIS Provedor':'ℹ️ Informação — CIS Provedor';
+  const ico=isErr?'⚠️':'ℹ️';
+  modal(titulo,`<div class="pop-body"><span class="pop-ico">${ico}</span><div>${esc(msg)}</div></div>`,[['OK']],{pop:true,err:isErr});
+}
+const tbl=(h,rows,ids,numCols=[])=>`<table><thead><tr>${h.map((x,k)=>`<th class="${numCols.includes(k)?'num':''}">${x}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr data-i="${ids?ids[i]:i}">${r.map((x,k)=>`<td class="${numCols.includes(k)?'num':''}">${esc(x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}">Nenhum registro encontrado.</td></tr>`}</tbody></table>`;
+
+let SES=(()=>{try{return JSON.parse(sessionStorage.getItem('cis_ses'))}catch(e){return null}})()||{login:'admin',nome:'Administrador do Sistema',perfil:'ADMIN'};
+const isAdmin=()=>!!(SES&&SES.perfil==='ADMIN');
+const lvl=mod=>{const p=(SES&&SES.perfil)||'ATENDIMENTO';return (PERMS[p]&&PERMS[p][mod])||'Sem acesso'};
+const canWrite=mod=>lvl(mod)==='Total';
+const alog=m=>logA.unshift({h:now(),u:(SES&&SES.login)||'sistema',a:m});
+const genUC=()=>String(Math.floor(10000000+Math.random()*90000000));
+const genProt=()=>{const d=new Date();return `${d.getFullYear()}${pad(d.getMonth()+1)}${String(Math.floor(100000+Math.random()*900000))}`};
+const genOS=()=>{let max=100;L.forEach(c=>(c.os||[]).forEach(o=>{const n=parseInt(String(o.num||'').replace(/\D/g,''),10);if(n>max)max=n}));return 'OS-'+pad(max+1,6)};
+
+function logCli(c,a){if(c){(c.hist=c.hist||[]).unshift({h:now(),u:(SES&&SES.login)||'admin',a})}alog(a+(c?' — '+c.nome:''))}
+function log(a){logCli(L[cur],a)}
+
+// cálculos de valores do contrato (plano + serviços adicionais - descontos)
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const br=s=>s?s.split('-').reverse().join('/'):'';
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+function calcUcResumo(u){
+  if(!u)return {base:0,servs:0,descs:0,total:0,itensDesc:[]};
+  const base=parseVal(u.fp);
+  const servsList=Array.isArray(u.servs)?u.servs:[];
+  const descsList=Array.isArray(u.descs)?u.descs:[];
+  const totServs=r2(servsList.reduce((s,x)=>s+Math.max(0,parseVal(x.valor)),0));
+  const subtotal=r2(base+totServs);
+  let totDescs=0;
+  const itensDesc=descsList.map(d=>{
+    const valRaw=Math.max(0,parseVal(d.valor));
+    const abat=d.tipo==='perc'?r2(subtotal*(valRaw/100)):valRaw;
+    totDescs=r2(totDescs+abat);
+    return {nome:d.nome,tipo:d.tipo||'valor',valor:valRaw,abat};
+  });
+  const total=r2(Math.max(0,subtotal-totDescs));
+  return {base,servs:totServs,descs:totDescs,total,itensDesc};
+}
+
+// máscaras e validações
+function mCpf(v,j){v=dg(v);if(j){v=v.slice(0,14);return v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')}v=v.slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3-$4')}
+function mTel(v){v=dg(v).slice(0,11);return v.length>10?v.replace(/(\d\d)(\d{5})(\d{0,4})/,'($1) $2-$3'):v.replace(/(\d\d)(\d{0,4})(\d{0,4})/,(m,a,b,c)=>a?`(${a})`+(b?' '+b:'')+(c?'-'+c:''):'')}
+const vcpf=s=>{s=dg(s);if(s.length!=11||/^(\d)\1+$/.test(s))return 0;for(let t=9;t<11;t++){let d=0;for(let i=0;i<t;i++)d+=s[i]*(t+1-i);if((d*10%11)%10!=s[t])return 0}return 1};
+const vcnpj=s=>{s=dg(s);if(s.length!=14||/^(\d)\1+$/.test(s))return 0;const c=n=>{let p=n-7,d=0;for(let i=0;i<n;i++){d+=s[i]*p--;if(p<2)p=9}return (d%11<2)?0:11-d%11};return c(12)==s[12]&&c(13)==s[13]};
+const J=()=>$('tipo').value==='Pessoa Jurídica';
+
+function syncPessoaUI(){
+  const pj=J();
+  $('lcpf').textContent=pj?'CNPJ:':'CPF:';
+  $('lrg').textContent=pj?'Inscr. Estadual:':'RG:';
+  $('lorg').textContent=pj?'Órgão / UF:':'Órgão Emissor:';
+  $('lnome').textContent=pj?'Razão Social:':'Nome:';
+  $('lnasc').textContent=pj?'Data de Abertura:':'Data de Nascimento:';
+  $('rowPJ').style.display=pj?'':'none';
+  $('rowMae').style.display=pj?'none':'';
+  $('cpf').placeholder=pj?'00.000.000/0000-00':'000.000.000-00';
+  $('cpf').value=mCpf($('cpf').value,pj);
+  if(w)w.tipo=pj?'Pessoa Jurídica':'Pessoa Física';
+  $('btnPF').classList.toggle('on',!pj);
+  $('btnPJ').classList.toggle('on',pj);
+}
+
+function setTipoPessoa(novoTipo,avisar){
+  if(mode==='v'&&!canWrite('Cadastro'))return toast('Seu perfil não tem permissão para alterar o tipo de pessoa.',1);
+  if(mode==='v'){w=cp(L[cur]);setMode('e')}
+  $('tipo').value=novoTipo;
+  syncPessoaUI();
+  setTab(0);
+  if(avisar)toast('Modo '+novoTipo+' selecionado.');
+}
+
+function navCliente(delta){
+  if(mode!=='v')return toast('Conclua ou cancele a edição antes de navegar entre clientes.',1);
+  if(lvl('Cadastro')==='Sem acesso')return toast('Seu perfil não tem acesso ao Cadastro.',1);
+  const next=cur+delta;
+  if(next<0||next>=L.length)return;
+  cur=next;
+  load();
+}
+
+$('btnPrev').onclick=()=>navCliente(-1);
+$('btnNext').onclick=()=>navCliente(1);
+$('btnPF').onclick=()=>setTipoPessoa('Pessoa Física',true);
+$('btnPJ').onclick=()=>setTipoPessoa('Pessoa Jurídica',true);
+
+$('cpf').oninput=e=>e.target.value=mCpf(e.target.value,J());
+$('cep').oninput=e=>e.target.value=mCep(e.target.value);
+['tres','tcom','cel','fax'].forEach(i=>$(i).oninput=e=>e.target.value=mTel(e.target.value));
+$('tipo').onchange=()=>syncPessoaUI();
+$('nome').oninput=$('fantasia').oninput=$('resp').oninput=$('mae').oninput=e=>e.target.value=e.target.value.toUpperCase();
+
+// renderização
+function renderUcTable(){
+  $('ucT').innerHTML=w.ucs.map((u,i)=>{
+    const res=calcUcResumo(u);
+    const qS=(u.servs||[]).length,qD=(u.descs||[]).length;
+    const extras=(qS||qD)?` (${qS?'+'+qS+' serv. ':''}${qD?'-'+qD+' desc.':''})`.replace(' )',')'):'';
+    return `<tr data-i="${i}" class="${i==ucS?'s':''}"><td>${esc(u.uc)}</td><td>${esc(u.desc+extras)}</td><td>${esc(u.classe)}</td><td class="num">${esc(u.tensao)}</td><td>${esc(u.sit)}</td><td>${esc(u.data)}</td><td class="num">${esc(brl(res.total))}</td></tr>`;
+  }).join('')||'<tr><td colspan="7">Nenhum contrato vinculado.</td></tr>';
+}
+
+function syncAtendHeader(){
+  const btn=$('clrAtEnc');
+  if(!btn)return;
+  const encCount=((w&&w.atend)||[]).filter(a=>a.s==='Encerrado').length;
+  btn.disabled=!canWrite('Atendimento')||encCount===0;
+  btn.textContent=encCount>0?`Limpar Encerrados (${encCount})`:'Limpar Encerrados';
+}
+
+function fmtPrazo(p){
+  if(!p)return '—';
+  return /^\d{4}-\d{2}-\d{2}$/.test(p)?br(p):p;
+}
+
+function toIsoPrazo(p){
+  if(!p)return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(p))return p;
+  const m=String(p).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return m?`${m[3]}-${m[2]}-${m[1]}`:'';
+}
+
+function sitPrazo(a){
+  if(!a||a.s==='Encerrado')return 'encerrado';
+  const isoP=toIsoPrazo(a.prazo);
+  if(!isoP)return 'sem_prazo';
+  const hojeIso=iso(new Date());
+  return isoP<hojeIso?'vencido':'no_prazo';
+}
+
+function fill(){
+  F.forEach(k=>$(k).value=w[k]??'');
+  syncPessoaUI();
+  if(ucS>=w.ucs.length)ucS=Math.max(0,w.ucs.length-1);
+  renderUcTable();
+  const canDelAt=canWrite('Atendimento');
+  $('atT').innerHTML=(w.atend||[]).map((a,i)=>`<tr data-i="${i}"><td>${esc(a.p)}</td><td>${esc(a.d)}</td><td>${esc(a.a)}</td><td>${esc(a.area||'Atendimento N1')}</td><td>${esc(fmtPrazo(a.prazo))}</td><td>${esc(a.s)}</td><td style="text-align:center"><button type="button" class="del-at" data-del-at="${i}" title="Limpar este atendimento" ${canDelAt?'':'disabled'}>✕</button></td></tr>`).join('')||'<tr><td colspan="7">Sem atendimentos.</td></tr>';
+  $('hiT').innerHTML=(w.hist||[]).map(h=>`<tr><td>${esc(h.h)}</td><td>${esc(h.u)}</td><td>${esc(h.a)}</td></tr>`).join('')||'<tr><td colspan="3">Sem registros.</td></tr>';
+  syncAtendHeader();
+  uDet();setMode(mode)
+}
+
+function ensureOption(sel,val){
+  if(!val)return;
+  if(![...sel.options].some(o=>o.value===val)){const opt=document.createElement('option');opt.value=opt.textContent=val;sel.appendChild(opt)}
+  sel.value=val;
+}
+
+function syncServDescResumo(){
+  const u=w&&w.ucs?w.ucs[ucS]:null;
+  const box=$('d-sd-res');
+  if(!box)return;
+  if(!u){
+    box.innerHTML='Nenhum contrato selecionado.';
+    return;
+  }
+  const r=calcUcResumo(u);
+  const qS=(u.servs||[]).length,qD=(u.descs||[]).length;
+  box.innerHTML=`Serviços: <b>+${brl(r.servs)}</b> (${qS}) | Descontos: <b>−${brl(r.descs)}</b> (${qD})<br>Mensalidade Final: <b>${brl(r.total)}</b>`;
+}
+
+function uDet(){
+  const u=w.ucs[ucS];
+  if(!u){
+    $('d-pla').value=PL[0][0];
+    $('d-med').value='';$('d-lei').value='';$('d-con').value='';$('d-fp').value='';
+    $('uSitIco').innerHTML='';$('d-sit').value='ATIVO';$('d-cat').value='12 meses';$('d-tar').value='Boleto';
+    syncServDescResumo();
+    return;
+  }
+  if(!Array.isArray(u.servs))u.servs=[];
+  if(!Array.isArray(u.descs))u.descs=[];
+  ensureOption($('d-pla'),u.desc);
+  $('d-med').value=u.med||'';
+  $('d-lei').value=u.lei||'';
+  $('d-con').value=u.con||'';
+  $('d-fp').value=u.fp||'';
+  ensureOption($('d-sit'),u.sit||'ATIVO');
+  ensureOption($('d-cat'),u.cat||'12 meses');
+  ensureOption($('d-tar'),u.tar||'Boleto');
+  const ok=u.sit==='ATIVO';
+  $('uSitIco').innerHTML=`<span class="ok ${ok?'':'x'}">${ok?'✔':'✖'}</span>`;
+  syncServDescResumo();
+}
+
+[['med','d-med'],['lei','d-lei'],['con','d-con'],['fp','d-fp']].forEach(([k,i])=>$(i).oninput=e=>{
+  if(!w.ucs[ucS])return;
+  w.ucs[ucS][k]=e.target.value;
+  if(k==='fp'){syncServDescResumo();renderUcTable()}
+});
+$('d-pla').onchange=e=>{
+  const u=w.ucs[ucS];if(!u)return;
+  const pl=PL.find(x=>x[0]===e.target.value);
+  u.desc=e.target.value;
+  if(pl){u.classe=pl[1];u.tensao=pl[2];u.fp=pl[3];$('d-fp').value=pl[3]}
+  syncServDescResumo();
+  renderUcTable();
+};
+$('d-sit').onchange=e=>{
+  const u=w.ucs[ucS];if(!u)return;
+  u.sit=e.target.value;
+  const ok=u.sit==='ATIVO';
+  $('uSitIco').innerHTML=`<span class="ok ${ok?'':'x'}">${ok?'✔':'✖'}</span>`;
+  renderUcTable();
+};
+$('d-cat').onchange=e=>{if(w.ucs[ucS])w.ucs[ucS].cat=e.target.value};
+$('d-tar').onchange=e=>{if(w.ucs[ucS])w.ucs[ucS].tar=e.target.value};
+
+function gerenciarServicosDescontos(){
+  const u=w&&w.ucs?w.ucs[ucS]:null;
+  if(!u)return toast('Selecione um contrato primeiro.',1);
+  if(!Array.isArray(u.servs))u.servs=[];
+  if(!Array.isArray(u.descs))u.descs=[];
+  const ed=mode!=='v';
+  const cw=canWrite('Cadastro');
+
+  const renderModal=(o)=>{
+    const res=calcUcResumo(u);
+    o.querySelector('#sd-kpis').innerHTML=`
+      <div class="kpi"><small>Valor Base do Plano</small><b>${brl(res.base)}</b></div>
+      <div class="kpi"><small>Serviços Adicionais (+)</small><b>${brl(res.servs)}</b></div>
+      <div class="kpi"><small>Descontos Concedidos (−)</small><b>${brl(res.descs)}</b></div>
+      <div class="kpi"><small>Mensalidade Líquida</small><b>${brl(res.total)}</b></div>`;
+
+    const sRows=u.servs.map((s,i)=>[s.nome,brl(s.valor),ed?'Remover':'Somente leitura']);
+    o.querySelector('#sd-slist').innerHTML=tbl(['Serviço Adicional','Valor Mensal','Ação'],sRows,u.servs.map((_,i)=>i),[1]);
+
+    const dRows=res.itensDesc.map((d,i)=>[
+      d.nome,
+      d.tipo==='perc'?'Percentual (%)':'Valor Fixo (R$)',
+      d.tipo==='perc'?`${String(d.valor).replace('.',',')}%`:brl(d.valor),
+      '− '+brl(d.abat),
+      ed?'Remover':'Somente leitura'
+    ]);
+    o.querySelector('#sd-dlist').innerHTML=tbl(['Desconto','Modalidade','Parâmetro','Abatimento','Ação'],dRows,u.descs.map((_,i)=>i),[2,3]);
+
+    if(ed){
+      o.querySelectorAll('#sd-slist tbody tr[data-i]').forEach(tr=>{
+        tr.onclick=()=>{
+          u.servs.splice(+tr.dataset.i,1);
+          syncServDescResumo();renderUcTable();renderModal(o);
+        };
+      });
+      o.querySelectorAll('#sd-dlist tbody tr[data-i]').forEach(tr=>{
+        tr.onclick=()=>{
+          u.descs.splice(+tr.dataset.i,1);
+          syncServDescResumo();renderUcTable();renderModal(o);
+        };
+      });
+    }
+  };
+
+  const sInit=SERV_CATALOGO[0]||{nome:'',valor:0};
+  const dInit=DESC_CATALOGO[0]||{nome:'',tipo:'valor',valor:0};
+
+  const formServ=ed?`
+    <div class="r">
+      <label>Catálogo:</label>
+      <select id="sd-scat" class="w2">${SERV_CATALOGO.map((x,i)=>`<option value="${i}">${esc(x.nome)}${x.valor>0?' ('+brl(x.valor)+')':''}</option>`).join('')}</select>
+      <label>Descrição:</label><input id="sd-snome" class="f" value="${esc(sInit.nome)}">
+      <label>Valor (R$):</label><input id="sd-sval" style="width:92px" value="${sInit.valor.toFixed(2).replace('.',',')}">
+      <button type="button" class="b" id="sd-sadd">+ Inserir</button>
+    </div>`:'';
+
+  const formDesc=ed?`
+    <div class="r">
+      <label>Catálogo:</label>
+      <select id="sd-dcat" class="w2">${DESC_CATALOGO.map((x,i)=>`<option value="${i}">${esc(x.nome)}</option>`).join('')}</select>
+      <label>Descrição:</label><input id="sd-dnome" class="f" value="${esc(dInit.nome)}">
+      <label>Tipo:</label><select id="sd-dtipo"><option value="valor" ${dInit.tipo!=='perc'?'selected':''}>R$ Fixo</option><option value="perc" ${dInit.tipo==='perc'?'selected':''}>% Perc.</option></select>
+      <label>Valor:</label><input id="sd-dval" style="width:82px" value="${String(dInit.valor).replace('.',',')}">
+      <button type="button" class="b" id="sd-dadd">+ Inserir</button>
+    </div>`:'';
+
+  const btns=ed
+    ?[['Concluir',()=>{syncServDescResumo();renderUcTable()}]]
+    :(cw?[['Habilitar Edição no Cadastro',()=>{o.close();A.Alterar();gerenciarServicosDescontos()}],['Fechar']]:[['Fechar']]);
+
+  const o=modal(`Serviços Adicionais e Descontos — Contrato ${esc(u.uc)} (${esc(u.desc)})`,
+    `<div id="sd-kpis" class="kpis"></div>
+     ${!ed?'<p class="hint">Modo consulta: clique em <b>Alterar</b> no cadastro (ou no botão abaixo) para incluir ou remover serviços e descontos, e depois clique em <b>Gravar</b>.</p>':''}
+     <fieldset><legend>Serviços Adicionais Vinculados ao Contrato</legend>
+       ${formServ}
+       <div id="sd-slist" class="sc" style="max-height:135px;margin-top:4px"></div>
+     </fieldset>
+     <fieldset><legend>Descontos Vinculados ao Contrato</legend>
+       ${formDesc}
+       <div id="sd-dlist" class="sc" style="max-height:135px;margin-top:4px"></div>
+     </fieldset>
+     ${ed?'<p class="hint">Clique em uma linha para remover o serviço ou desconto. Lembre-se de clicar em <b>Gravar</b> na barra superior para salvar o cliente.</p>':''}`,
+    btns);
+
+  if(ed){
+    const sCat=o.querySelector('#sd-scat'),sNome=o.querySelector('#sd-snome'),sVal=o.querySelector('#sd-sval');
+    sCat.onchange=()=>{
+      const item=SERV_CATALOGO[+sCat.value]||sInit;
+      sNome.value=item.nome;
+      sVal.value=item.valor>0?item.valor.toFixed(2).replace('.',','):'';
+      if(item.valor===0)sNome.focus();
+    };
+    o.querySelector('#sd-sadd').onclick=()=>{
+      const nome=sNome.value.trim();
+      const valor=parseVal(sVal.value);
+      if(!nome)return toast('Informe a descrição do serviço adicional.',1),sNome.focus();
+      if(valor<=0)return toast('Informe um valor mensal maior que zero para o serviço.',1),sVal.focus();
+      u.servs.push({nome,valor});
+      syncServDescResumo();renderUcTable();renderModal(o);
+    };
+
+    const dCat=o.querySelector('#sd-dcat'),dNome=o.querySelector('#sd-dnome'),dTipo=o.querySelector('#sd-dtipo'),dVal=o.querySelector('#sd-dval');
+    dCat.onchange=()=>{
+      const item=DESC_CATALOGO[+dCat.value]||dInit;
+      dNome.value=item.nome;
+      dTipo.value=item.tipo||'valor';
+      dVal.value=item.valor>0?String(item.valor).replace('.',','):'';
+      if(item.valor===0)dNome.focus();
+    };
+    o.querySelector('#sd-dadd').onclick=()=>{
+      const nome=dNome.value.trim();
+      const tipo=dTipo.value;
+      const valor=parseVal(dVal.value);
+      if(!nome)return toast('Informe a descrição do desconto.',1),dNome.focus();
+      if(valor<=0)return toast('Informe um valor ou percentual maior que zero.',1),dVal.focus();
+      if(tipo==='perc'&&valor>100)return toast('O desconto percentual não pode ultrapassar 100%.',1),dVal.focus();
+      u.descs.push({nome,tipo,valor});
+      syncServDescResumo();renderUcTable();renderModal(o);
+    };
+  }
+
+  renderModal(o);
+}
+$('btnServDesc').onclick=gerenciarServicosDescontos;
+
+function limparAtendimento(ci,ai){
+  if(!canWrite('Atendimento'))return toast('Seu perfil não tem permissão para limpar atendimentos.',1);
+  const c=L[ci],a=c&&c.atend&&c.atend[ai];
+  if(!a)return;
+  modal('Limpar atendimento',`Deseja remover o atendimento <b>${esc(a.p)}</b> (${esc(a.a)}) do cliente <b>${esc(c.nome)}</b>?`,[
+    ['Limpar',()=>{
+      c.atend.splice(ai,1);
+      if(w&&w.atend&&w.cod===c.cod)w.atend.splice(ai,1);
+      logCli(c,`Atendimento removido: ${a.p} (${a.a})`);
+      save();
+      fill();
+      toast(`Atendimento ${a.p} removido.`);
+    }],
+    ['Cancelar']
+  ]);
+}
+
+function limparAtendimentosEncerrados(){
+  if(!canWrite('Atendimento'))return toast('Seu perfil não tem permissão para limpar atendimentos.',1);
+  const c=L[cur];if(!c)return;
+  const lista=c.atend||[];
+  const encCount=lista.filter(a=>a.s==='Encerrado').length;
+  if(!encCount)return toast('Não há atendimentos encerrados para limpar neste cliente.');
+  modal('Limpar atendimentos encerrados',`Deseja remover <b>${encCount}</b> atendimento(s) com status <b>Encerrado</b> do cliente <b>${esc(c.nome)}</b>?`,[
+    ['Limpar Encerrados',()=>{
+      c.atend=(c.atend||[]).filter(a=>a.s!=='Encerrado');
+      if(w&&w.cod===c.cod)w.atend=cp(c.atend);
+      logCli(c,`Removidos ${encCount} atendimento(s) encerrado(s)`);
+      save();
+      fill();
+      toast(`${encCount} atendimento(s) encerrado(s) removido(s).`);
+    }],
+    ['Cancelar']
+  ]);
+}
+$('clrAtEnc').onclick=limparAtendimentosEncerrados;
+
+$('atT').onclick=e=>{
+  const delBtn=e.target.closest('button[data-del-at]');
+  if(delBtn){
+    e.stopPropagation();
+    limparAtendimento(cur,+delBtn.dataset.delAt);
+    return;
+  }
+  const r=e.target.closest('tr[data-i]');
+  if(r&&mode==='v')atDet(cur,+r.dataset.i);
+};
+$('ucT').onclick=e=>{const r=e.target.closest('tr[data-i]');if(!r)return;ucS=+r.dataset.i;fill()};
+
+function setMode(m){
+  mode=m;const ed=m!=='v',hasUc=w&&w.ucs&&w.ucs.length>0;
+  $('win').classList.toggle('editing',ed);
+  F.forEach(k=>{if(k!=='cod')$(k).disabled=!ed});
+  ['d-pla','d-med','d-lei','d-con','d-fp','d-sit','d-cat','d-tar'].forEach(i=>$(i).disabled=!(ed&&hasUc));
+  ['addUc','delUc'].forEach(i=>$(i).disabled=!ed);
+  if($('btnServDesc'))$('btnServDesc').disabled=!hasUc;
+  const cl=lvl('Cadastro'),cw=cl==='Total',cr=cl!=='Sem acesso';
+  $('btnPrev').disabled=ed||!cr||cur<=0;
+  $('btnNext').disabled=ed||!cr||cur>=L.length-1;
+  $('btnPF').disabled=!cw;
+  $('btnPJ').disabled=!cw;
+  syncAtendHeader();
+  const en={Novo:m==='v'&&cw,Consultar:m==='v'&&cr,Alterar:m==='v'&&L.length>0&&cw,Excluir:m==='v'&&L.length>0&&cw,Gravar:ed,Cancelar:ed,Pesquisar:m==='v'&&cr,Imprimir:true,Exportar:true,Importar:isAdmin(),Sair:true};
+  document.querySelectorAll('#tool button').forEach(b=>{
+    const n=b.dataset.n;
+    b.disabled=!en[n];
+    b.classList.toggle('save-ready',n==='Gravar'&&ed);
+  });
+  $('modeL').textContent=m==='n'?'— Novo registro':m==='e'?'— Alterando':'— Cliente '+(cur+1)+' de '+L.length
+}
+
+// backup JSON
+function exportBackupJSON(){
+  const payload={
+    sistema:'CIS Provedor',
+    versao:'2.8.0',
+    exportadoEm:new Date().toISOString(),
+    clients:L,
+    ctos:isAdmin()?CTOS:undefined,
+    cepFaixas:isAdmin()?FAIXAS:undefined,
+    servCatalogo:isAdmin()?SERV_CATALOGO:undefined,
+    descCatalogo:isAdmin()?DESC_CATALOGO:undefined,
+    corTema:corAtual,
+    users:isAdmin()?USERS:undefined,
+    perms:isAdmin()?PERMS:undefined,
+    audit:logA
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const d=new Date();
+  a.href=url;
+  a.download=`cis-provedor-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  alog('Backup JSON exportado');
+  toast('Backup JSON exportado com sucesso.');
+}
+
+function importBackupJSON(){
+  if(!isAdmin())return toast('Apenas o perfil ADMIN pode importar backup JSON.',1);
+  if(mode!=='v')return toast('Conclua ou cancele a edição antes de importar backup.',1);
+  $('jsonFile').value='';
+  $('jsonFile').click();
+}
+
+$('jsonFile').onchange=e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(String(reader.result||''));
+      const lista=Array.isArray(data)?data:(Array.isArray(data.clients)?data.clients:null);
+      if(!lista||!lista.length)return toast('Arquivo JSON inválido ou sem clientes.',1);
+      L=cp(lista);
+      L.forEach(c=>{
+        if(c.fantasia==null)c.fantasia='';
+        if(c.resp==null)c.resp='';
+        if(!Array.isArray(c.ucs))c.ucs=[];
+        c.ucs.forEach(u=>{if(!Array.isArray(u.servs))u.servs=[];if(!Array.isArray(u.descs))u.descs=[]});
+        if(!Array.isArray(c.atend))c.atend=[];
+        if(!Array.isArray(c.os))c.os=[];
+        if(!Array.isArray(c.hist))c.hist=[];
+      });
+      if(Array.isArray(data.ctos)&&data.ctos.length){CTOS=cp(data.ctos)}
+      if(Array.isArray(data.cepFaixas)&&data.cepFaixas.length){FAIXAS=cp(data.cepFaixas)}
+      saveRede();
+      if(Array.isArray(data.servCatalogo)&&data.servCatalogo.length){SERV_CATALOGO=cp(data.servCatalogo)}
+      if(Array.isArray(data.descCatalogo)&&data.descCatalogo.length){DESC_CATALOGO=cp(data.descCatalogo)}
+      saveCatalogo();
+      if(data.corTema&&PALETAS[data.corTema])setCorTema(data.corTema,false);
+      if(Array.isArray(data.users)&&data.users.length){USERS=cp(data.users);saveUsers()}
+      if(data.perms&&typeof data.perms==='object'){PERMS={...DEF_PERMS,...cp(data.perms)};savePerms()}
+      if(Array.isArray(data.audit))logA=cp(data.audit);
+      cur=0;
+      save();
+      load();
+      applyPerm();
+      alog('Backup JSON importado ('+L.length+' clientes)');
+      toast(`Backup importado com sucesso (${L.length} cliente(s)).`);
+    }catch(err){
+      toast('Erro ao ler arquivo JSON: '+(err&&err.message?err.message:'formato inválido'),1);
+    }
+  };
+  reader.readAsText(file,'utf-8');
+};
+
+// ações principais
+const A={
+Novo(){if(mode!=='v')return;if(!canWrite('Cadastro'))return toast('Seu perfil não tem permissão para incluir clientes.',1);const n=Math.max(0,...L.map(c=>+c.cod||0))+1;w={cod:pad(n,10),sit:'ATIVO',tipo:'Pessoa Física',fantasia:'',resp:'',uf:'PR',ucs:[],atend:[],os:[],hist:[]};F.forEach(k=>{if(w[k]==null)w[k]=''});ucS=0;fill();setMode('n');$('nome').focus();toast('Novo cliente: preencha os dados e clique em Gravar.')},
+Alterar(){if(!L.length)return;if(!canWrite('Cadastro'))return toast('Seu perfil não tem permissão para alterar clientes.',1);w=cp(L[cur]);setMode('e');toast('Edição habilitada.')},
+Excluir(){if(!L.length)return;if(!canWrite('Cadastro'))return toast('Seu perfil não tem permissão para excluir clientes.',1);modal('Excluir cliente',`Deseja excluir o cliente <b>${esc(L[cur].nome)}</b>? Esta ação não pode ser desfeita.`,[['Excluir',()=>{log('Cliente excluído');L.splice(cur,1);cur=Math.max(0,cur-1);save();load();toast('Cliente excluído.')}],['Cancelar']])},
+Gravar(){
+  if(!canWrite('Cadastro'))return toast('Acesso negado para gravar alterações.',1);
+  const v=x=>$(x).value.trim(),j=J();
+  if(!v('nome'))return toast(j?'Informe a razão social.':'Informe o nome.',1),$('nome').focus();
+  if(j&&!v('resp'))return toast('Informe o Responsável Legal para Pessoa Jurídica.',1),$('resp').focus();
+  if(!(j?vcnpj(v('cpf')):vcpf(v('cpf'))))return toast((j?'CNPJ':'CPF')+' inválido.',1),$('cpf').focus();
+  if(L.some((c,i)=>c.cpf===v('cpf')&&!(mode==='e'&&i===cur)))return toast('Já existe cliente com este documento.',1);
+  if(v('email')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return toast('E-mail inválido.',1),$('email').focus();
+  if(v('cep')&&dg(v('cep')).length!=8)return toast('CEP inválido.',1),$('cep').focus();
+  F.forEach(k=>w[k]=$(k).value.trim()||(k=='sit'||k=='tipo'||k=='uf'?$(k).value:''));
+  if(mode==='n'){L.push(w);cur=L.length-1;log('Cadastro criado')}else{L[cur]=w;log('Cadastro alterado')}
+  save();mode='v';load();toast('Cliente gravado com sucesso.')
+},
+Cancelar(){mode='v';load();toast('Operação cancelada.')},
+Consultar(){if(lvl('Cadastro')==='Sem acesso')return toast('Seu perfil não tem acesso ao Cadastro.',1);const o=modal('Consultar clientes',tbl(['Código','Nome / Razão Social','CPF / CNPJ','Cidade','Situação'],L.map(c=>[c.cod,c.nome,c.cpf,c.cidade,c.sit])),[['Fechar']]);o.onclick=e=>{const r=e.target.closest('tr[data-i]');if(r){cur=+r.dataset.i;o.close();load()}}},
+Pesquisar(){if(lvl('Cadastro')==='Sem acesso')return toast('Seu perfil não tem acesso ao Cadastro.',1);const o=modal('Pesquisar cliente','<div class="r"><label>Código, nome, CPF/CNPJ, contrato ou e-mail:</label><input id="q" class="f"></div><div id="qr"></div>',[['Fechar']]);const q=o.querySelector('#q'),r=o.querySelector('#qr');const run=()=>{const s=q.value.trim().toLowerCase(),d=dg(s);const ids=[];L.forEach((c,i)=>{if(s&&(c.cod.includes(s)||c.nome.toLowerCase().includes(s)||(c.fantasia||'').toLowerCase().includes(s)||(c.resp||'').toLowerCase().includes(s)||(d&&dg(c.cpf).includes(d))||c.email.toLowerCase().includes(s)||c.ucs.some(u=>u.uc.includes(s))))ids.push(i)});r.innerHTML=s?tbl(['Código','Nome / Razão Social','CPF / CNPJ'],ids.map(i=>[L[i].cod,L[i].nome,L[i].cpf]),ids):''};q.oninput=run;r.onclick=e=>{const t=e.target.closest('tr[data-i]');if(t){cur=+t.dataset.i;o.close();load()}}},
+Imprimir(){window.print()},
+Exportar(){exportBackupJSON()},
+Importar(){importBackupJSON()},
+Sair(){modal('Sair do sistema','Deseja encerrar a sessão?',[['Sair',()=>{alog('Logout');SES=null;try{sessionStorage.removeItem('cis_ses')}catch(e){}applyPerm();loginUI()}],['Cancelar']])}
+};
+
+const ICON={Novo:'📝',Consultar:'🔍',Alterar:'✏️',Excluir:'❌',Gravar:'💾',Cancelar:'⛔',Pesquisar:'🔎',Imprimir:'🖨️',Exportar:'📤',Importar:'📥',Sair:'🔑'};
+const LABEL={Novo:'Novo',Consultar:'Consultar',Alterar:'Alterar',Excluir:'Excluir',Gravar:'Gravar',Cancelar:'Cancelar',Pesquisar:'Pesquisar',Imprimir:'Imprimir',Exportar:'Backup JSON',Importar:'Restaurar JSON',Sair:'Sair'};
+const TOOL_GROUPS=[['Novo','Consultar','Alterar','Excluir','Gravar','Cancelar','Pesquisar'],['Imprimir','Sair'],['Exportar','Importar']];
+const renderToolBtn=n=>`<button type="button" data-n="${n}"><i>${ICON[n]}</i>${LABEL[n]||n}</button>`;
+$('tool').innerHTML=TOOL_GROUPS.map(g=>g.map(renderToolBtn).join('')).join('<span class="tb-sep" aria-hidden="true"></span>')+`<div id="brand"><div><b class="l">Strong</b><small>Provedor de Internet</small></div><div class="u">Usuário: <b id="su">admin</b><br>Perfil: <span id="sp">ADMIN</span><br>Data: <span id="dt"></span></div></div>`;
+$('tool').onclick=e=>{const b=e.target.closest('button');if(b&&A[b.dataset.n])A[b.dataset.n]()};
+
+$('addUc').onclick=()=>{
+  if(mode==='v')return toast('Clique em Alterar para adicionar contratos.',1);
+  modal('Adicionar contrato',
+    `<div class="r"><label>Nº do contrato:</label><input id="n1" value="${genUC()}" disabled style="font-weight:700;width:110px"><span>gerado automaticamente (8 dígitos)</span></div>
+     <div class="r"><label>Plano:</label><select id="n2" class="f">${PLOPT()}</select></div>`,
+    [['Adicionar',o=>{
+      let n=o.querySelector('#n1').value;
+      if(w.ucs.some(u=>u.uc===n)||L.some(x=>x.ucs.some(y=>y.uc===n)))n=genUC();
+      const pl=PL.find(x=>x[0]===o.querySelector('#n2').value)||PL[0];
+      w.ucs.push(uc(n,pl[0],pl[1],pl[2],'ATIVO',hoje(),'','','0',pl[3],'12 meses','Boleto',[],[]));
+      ucS=w.ucs.length-1;fill()
+    }],['Cancelar']])
+};
+$('delUc').onclick=()=>{
+  if(mode==='v')return toast('Clique em Alterar para remover contratos.',1);
+  if(!w.ucs.length)return;w.ucs.splice(ucS,1);fill()
+};
+
+// abas
+$('tabs').innerHTML=TABS.map((t,i)=>`<span data-i="${i}">${t}</span>`).join('');
+function setTab(i){
+  tab=i;
+  document.querySelectorAll('#tabs span').forEach((s,k)=>s.classList.toggle('on',k==i));
+  document.querySelectorAll('#body [data-t]').forEach(el=>{const t=el.dataset.t.split(' ').map(Number);el.style.display=t.includes(i)?'':'none'});
+  document.querySelectorAll('#body > div > fieldset[data-t]').forEach(f=>{f.style.display=f.dataset.t.split(' ').map(Number).includes(i)?'':'none'});
+  if(i===0)syncPessoaUI();
+}
+$('tabs').onclick=e=>{const s=e.target.closest('span');if(s)setTab(+s.dataset.i)};
+
+// árvore e menu superior
+$('tree').innerHTML=T.map(([g,it])=>`<div><div class="g" data-g="${g}">▾ 📁 ${g}</div><div class="ch">${it.map(n=>`<div class="it" data-g="${g}" data-n="${n.trim()}">📄 ${n}</div>`).join('')}</div></div>`).join('');
+$('tree').onclick=e=>{
+  const g=e.target.closest('.g');
+  if(g){const c=g.nextElementSibling,h=c.style.display==='none';c.style.display=h?'':'none';g.textContent=(h?'▾':'▸')+g.textContent.slice(1);return}
+  const i=e.target.closest('.it');if(i)go(i.dataset.g,i.dataset.n)
+};
+
+$('mb').innerHTML=T.map(([g])=>`<span data-g="${g}">${g}</span>`).join('');
+const dd=$('dd');let openMenu=null;
+function closeDD(){dd.style.display='none';openMenu=null;document.querySelectorAll('#mb span').forEach(s=>s.classList.remove('on'))}
+$('mb').onclick=e=>{
+  const sp=e.target.closest('span[data-g]');if(!sp)return;
+  const g=sp.dataset.g;
+  if(openMenu===g)return closeDD();
+  closeDD();openMenu=g;sp.classList.add('on');
+  const grp=T.find(x=>x[0]===g);if(!grp)return;
+  dd.innerHTML=grp[1].map(n=>`<div data-g="${g}" data-n="${n.trim()}">${n.trim()}</div>`).join('');
+  const r=sp.getBoundingClientRect();
+  dd.style.left=Math.min(r.left,window.innerWidth-200)+'px';
+  dd.style.top=r.bottom+'px';
+  dd.style.display='block';
+};
+dd.onclick=e=>{const it=e.target.closest('div[data-n]');if(!it)return;const g=it.dataset.g,n=it.dataset.n;closeDD();go(g,n)};
+document.addEventListener('click',e=>{if(!e.target.closest('#mb,#dd'))closeDD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
+
+// ===== Módulo Administração =====
+function adminCatalogo(){
+  if(!isAdmin())return toast('Acesso restrito ao perfil ADMIN para gerenciar o catálogo de serviços e descontos.',1);
+  const renderAll=(o)=>{
+    const sRows=SERV_CATALOGO.map(s=>[s.nome,s.valor>0?brl(s.valor):'Avulso (R$ 0,00)','Clique p/ editar ou excluir']);
+    o.querySelector('#cat-slist').innerHTML=tbl(['Serviço Adicional Padrão','Valor Padrão','Ação'],sRows,SERV_CATALOGO.map((_,i)=>i),[1]);
+
+    const dRows=DESC_CATALOGO.map(d=>[
+      d.nome,
+      d.tipo==='perc'?'Percentual (%)':'Valor Fixo (R$)',
+      d.valor>0?(d.tipo==='perc'?`${String(d.valor).replace('.',',')}%`:brl(d.valor)):'Avulso (0)',
+      'Clique p/ editar ou excluir'
+    ]);
+    o.querySelector('#cat-dlist').innerHTML=tbl(['Desconto Padrão','Modalidade','Valor / % Padrão','Ação'],dRows,DESC_CATALOGO.map((_,i)=>i),[2]);
+
+    o.querySelectorAll('#cat-slist tbody tr[data-i]').forEach(tr=>{
+      tr.onclick=()=>{
+        const idx=+tr.dataset.i,item=SERV_CATALOGO[idx];if(!item)return;
+        modal('Editar Serviço Padrão',
+          `<div class="r"><label>Descrição:</label><input id="es-n" class="f" value="${esc(item.nome)}"></div>
+           <div class="r"><label>Valor Mensal (R$):</label><input id="es-v" class="w1" value="${String(item.valor).replace('.',',')}"><span class="hint">Use 0 para item avulso/personalizado.</span></div>`,
+          [['Salvar',m=>{
+            const nome=m.querySelector('#es-n').value.trim();
+            const valor=Math.max(0,parseVal(m.querySelector('#es-v').value));
+            if(!nome)return toast('Informe a descrição do serviço.',1),false;
+            item.nome=nome;item.valor=valor;
+            saveCatalogo();alog(`Catálogo de serviço atualizado: ${nome}`);toast('Serviço padrão atualizado.');renderAll(o);
+          }],['Excluir',()=>{
+            if(SERV_CATALOGO.length<=1)return toast('Mantenha ao menos um item no catálogo de serviços.',1),false;
+            SERV_CATALOGO.splice(idx,1);
+            saveCatalogo();alog(`Serviço removido do catálogo: ${item.nome}`);toast('Serviço removido do catálogo.');renderAll(o);
+          }],['Cancelar']]);
+      };
+    });
+
+    o.querySelectorAll('#cat-dlist tbody tr[data-i]').forEach(tr=>{
+      tr.onclick=()=>{
+        const idx=+tr.dataset.i,item=DESC_CATALOGO[idx];if(!item)return;
+        modal('Editar Desconto Padrão',
+          `<div class="r"><label>Descrição:</label><input id="ed-n" class="f" value="${esc(item.nome)}"></div>
+           <div class="r"><label>Modalidade:</label><select id="ed-t"><option value="valor" ${item.tipo!=='perc'?'selected':''}>R$ Fixo</option><option value="perc" ${item.tipo==='perc'?'selected':''}>% Perc.</option></select><label>Valor / %:</label><input id="ed-v" class="w1" value="${String(item.valor).replace('.',',')}"></div>`,
+          [['Salvar',m=>{
+            const nome=m.querySelector('#ed-n').value.trim();
+            const tipo=m.querySelector('#ed-t').value;
+            const valor=Math.max(0,parseVal(m.querySelector('#ed-v').value));
+            if(!nome)return toast('Informe a descrição do desconto.',1),false;
+            if(tipo==='perc'&&valor>100)return toast('O percentual não pode ultrapassar 100%.',1),false;
+            item.nome=nome;item.tipo=tipo;item.valor=valor;
+            saveCatalogo();alog(`Catálogo de desconto atualizado: ${nome}`);toast('Desconto padrão atualizado.');renderAll(o);
+          }],['Excluir',()=>{
+            if(DESC_CATALOGO.length<=1)return toast('Mantenha ao menos um item no catálogo de descontos.',1),false;
+            DESC_CATALOGO.splice(idx,1);
+            saveCatalogo();alog(`Desconto removido do catálogo: ${item.nome}`);toast('Desconto removido do catálogo.');renderAll(o);
+          }],['Cancelar']]);
+      };
+    });
+  };
+
+  const o=modal('Administração — Catálogo de Serviços e Descontos (ADMIN)',
+    `<fieldset><legend>Novo Serviço Adicional Padrão</legend>
+      <div class="r"><label>Descrição:</label><input id="ns-n" class="f" placeholder="Ex: IP Fixo /48 ou Câmera IP"><label>Valor (R$):</label><input id="ns-v" class="w1" value="0,00"><button class="b" type="button" id="ns-add">+ Cadastrar Serviço</button></div>
+     </fieldset>
+     <fieldset><legend>Serviços Adicionais Cadastrados</legend><div id="cat-slist" class="sc" style="max-height:140px;margin-top:4px"></div></fieldset>
+     <fieldset><legend>Novo Desconto Padrão</legend>
+      <div class="r"><label>Descrição:</label><input id="nd-n" class="f" placeholder="Ex: Desconto Convênio Empresarial"><label>Tipo:</label><select id="nd-t"><option value="valor">R$ Fixo</option><option value="perc">% Perc.</option></select><label>Valor:</label><input id="nd-v" class="w1" value="0"><button class="b" type="button" id="nd-add">+ Cadastrar Desconto</button></div>
+     </fieldset>
+     <fieldset><legend>Descontos Cadastrados</legend><div id="cat-dlist" class="sc" style="max-height:140px;margin-top:4px"></div></fieldset>`,
+    [['Restaurar Padrão',()=>{
+      SERV_CATALOGO=JSON.parse(JSON.stringify(DEF_SERV_CATALOGO));
+      DESC_CATALOGO=JSON.parse(JSON.stringify(DEF_DESC_CATALOGO));
+      saveCatalogo();alog('Catálogo de serviços e descontos restaurado ao padrão');toast('Catálogo padrão restaurado.');renderAll(o);return false;
+    }],['Fechar']]);
+
+  o.querySelector('#ns-add').onclick=()=>{
+    const nome=o.querySelector('#ns-n').value.trim();
+    const valor=Math.max(0,parseVal(o.querySelector('#ns-v').value));
+    if(!nome)return toast('Informe a descrição do serviço adicional.',1),o.querySelector('#ns-n').focus();
+    SERV_CATALOGO.push({nome,valor});
+    saveCatalogo();alog(`Serviço adicionado ao catálogo: ${nome}`);
+    o.querySelector('#ns-n').value='';o.querySelector('#ns-v').value='0,00';
+    toast('Serviço padrão cadastrado.');renderAll(o);
+  };
+
+  o.querySelector('#nd-add').onclick=()=>{
+    const nome=o.querySelector('#nd-n').value.trim();
+    const tipo=o.querySelector('#nd-t').value;
+    const valor=Math.max(0,parseVal(o.querySelector('#nd-v').value));
+    if(!nome)return toast('Informe a descrição do desconto.',1),o.querySelector('#nd-n').focus();
+    if(tipo==='perc'&&valor>100)return toast('O desconto percentual não pode ultrapassar 100%.',1),o.querySelector('#nd-v').focus();
+    DESC_CATALOGO.push({nome,tipo,valor});
+    saveCatalogo();alog(`Desconto adicionado ao catálogo: ${nome}`);
+    o.querySelector('#nd-n').value='';o.querySelector('#nd-v').value='0';
+    toast('Desconto padrão cadastrado.');renderAll(o);
+  };
+
+  renderAll(o);
+}
+
+function adminUsu(){
+  if(!isAdmin())return toast('Acesso restrito ao perfil ADMIN.',1);
+  const renderModal=(o)=>{
+    const rows=USERS.map(u=>[u.login,u.nome,u.perfil,u.ativo?'Ativo':'Inativo',u.login==='admin'?'Conta principal':'Alterar senha / Status']);
+    o.querySelector('#u-list').innerHTML=tbl(['Login','Nome','Perfil','Status','Ação'],rows)+'<p class="hint">Clique em um usuário na tabela para redefinir a senha ou alternar Ativo/Inativo.</p>';
+    o.querySelectorAll('#u-list tbody tr[data-i]').forEach(tr=>{
+      tr.onclick=()=>{
+        const idx=+tr.dataset.i,usr=USERS[idx];if(!usr)return;
+        modal('Gerenciar usuário — '+esc(usr.login),
+          `<div class="r"><label>Nome:</label><b>${esc(usr.nome)}</b><label>Perfil:</label><span class="tag">${esc(usr.perfil)}</span></div>
+           <div class="r"><label>Nova senha:</label><input id="ns" type="password" class="f" placeholder="Deixe em branco para manter a senha atual"></div>
+           <div class="r"><label>Status:</label><select id="ns-st"><option value="1" ${usr.ativo?'selected':''}>Ativo</option><option value="0" ${!usr.ativo?'selected':''}>Inativo</option></select></div>`,
+          [['Salvar',m=>{
+            if(!isAdmin())return toast('Apenas ADMIN pode alterar usuários.',1),false;
+            const nova=m.querySelector('#ns').value,st=m.querySelector('#ns-st').value==='1';
+            if(usr.login==='admin'&&!st)return toast('A conta admin não pode ser desativada.',1),false;
+            if(nova){if(nova.length<4)return toast('A senha deve ter ao menos 4 caracteres.',1),false;usr.senha=nova}
+            usr.ativo=st;saveUsers();alog(`Usuário atualizado: ${usr.login}`);toast(`Usuário ${usr.login} atualizado.`);renderModal(o);
+          }],['Cancelar']]);
+      };
+    });
+  };
+  const o=modal('Administração — Cadastro de Usuários (ADMIN)',
+    `<fieldset><legend>Novo Usuário</legend>
+      <div class="r"><label>Login:</label><input id="nu-l" class="w1" placeholder="ex: operador2"><label>Nome:</label><input id="nu-n" class="f" placeholder="Nome completo"></div>
+      <div class="r"><label>Senha:</label><input id="nu-s" type="password" class="w1" placeholder="mín. 4 chars"><label>Perfil:</label><select id="nu-p"><option>ATENDIMENTO</option><option>SUPORTE</option><option>FINANCEIRO</option><option>ADMIN</option></select><button class="b" type="button" id="nu-add">+ Criar Usuário</button></div>
+     </fieldset>
+     <fieldset><legend>Usuários Cadastrados</legend><div id="u-list" class="sc" style="max-height:220px;margin-top:4px"></div></fieldset>`,
+    [['Fechar']]);
+  o.querySelector('#nu-add').onclick=()=>{
+    if(!isAdmin())return toast('Apenas ADMIN pode criar usuários.',1);
+    const login=o.querySelector('#nu-l').value.trim().toLowerCase(),nome=o.querySelector('#nu-n').value.trim(),senha=o.querySelector('#nu-s').value,perfil=o.querySelector('#nu-p').value;
+    if(!login||!/^[a-z0-9_.-]{3,20}$/.test(login))return toast('Informe um login válido (3 a 20 caracteres).',1);
+    if(!nome)return toast('Informe o nome do usuário.',1);
+    if(senha.length<4)return toast('A senha deve ter ao menos 4 caracteres.',1);
+    if(USERS.some(x=>x.login===login))return toast('Já existe um usuário com esse login.',1);
+    USERS.push({login,nome,senha,perfil,ativo:true});saveUsers();alog(`Usuário criado: ${login} (${perfil})`);
+    o.querySelector('#nu-l').value='';o.querySelector('#nu-n').value='';o.querySelector('#nu-s').value='';
+    toast(`Usuário ${login} cadastrado.`);renderModal(o);
+  };
+  renderModal(o);
+}
+
+function adminPerm(perfilInicial){
+  if(!isAdmin())return toast('Acesso restrito ao perfil ADMIN para editar perfis e permissões.',1);
+  const perfis=Object.keys(PERMS),selP=perfilInicial&&PERMS[perfilInicial]?perfilInicial:'ATENDIMENTO';
+  const buildGrid=(p)=>{
+    const curP=PERMS[p]||DEF_PERMS.ATENDIMENTO;
+    return `<table><thead><tr><th>Módulo</th><th>Nível de Acesso</th></tr></thead><tbody>`+
+      MODS.map(m=>`<tr><td><b>${esc(m)}</b></td><td><select data-mod="${esc(m)}" ${p==='ADMIN'&&m==='Administração'?'disabled':''}>`+
+      NIVEIS.map(nv=>`<option value="${nv}" ${curP[m]===nv?'selected':''}>${nv}</option>`).join('')+`</select></td></tr>`).join('')+`</tbody></table>`;
+  };
+  const o=modal('Administração — Perfis e Matriz de Permissões (ADMIN)',
+    `<div class="r"><label>Selecione o Perfil:</label><select id="pm-p">${perfis.map(p=>`<option value="${p}" ${p===selP?'selected':''}>${p}</option>`).join('')}</select><span class="hint">Permissões válidas apenas para o perfil selecionado.</span></div>
+     <div id="pm-grid" style="margin-top:6px">${buildGrid(selP)}</div>`,
+    [['Salvar Permissões',m=>{
+      if(!isAdmin())return toast('Apenas ADMIN pode salvar permissões.',1),false;
+      const p=m.querySelector('#pm-p').value,next={...(PERMS[p]||{})};
+      m.querySelectorAll('#pm-grid select[data-mod]').forEach(s=>{next[s.dataset.mod]=s.value});
+      if(p==='ADMIN')next.Administração='Total';
+      PERMS[p]=next;savePerms();applyPerm();alog(`Matriz de permissões atualizada para perfil ${p}`);
+      toast(`Permissões do perfil ${p} salvas.`);
+    }],['Restaurar Padrão',m=>{
+      const p=m.querySelector('#pm-p').value;PERMS[p]=cp(DEF_PERMS[p]||DEF_PERMS.ATENDIMENTO);
+      savePerms();applyPerm();m.querySelector('#pm-grid').innerHTML=buildGrid(p);
+      toast(`Permissões padrão restauradas para ${p}.`);return false;
+    }],['Fechar']]);
+  o.querySelector('#pm-p').onchange=e=>{o.querySelector('#pm-grid').innerHTML=buildGrid(e.target.value)};
+}
+
+function adminCtos(){
+  if(!isAdmin())return toast('Acesso restrito ao perfil ADMIN para gerenciar CTOs e faixas de CEP.',1);
+  const renderAll=(o)=>{
+    const ctoOpts=CTOS.map(x=>`<option value="${esc(x.cod)}">${esc(x.cod)} (${esc(x.tec)} — ${esc(x.regiao)})</option>`).join('');
+    o.querySelector('#fx-cto').innerHTML=ctoOpts||'<option value="">Sem CTO cadastrada</option>';
+
+    const ctoRows=CTOS.map(x=>{
+      const livres=Math.max(0,(+x.cap||0)-(+x.ocup||0));
+      return [x.cod,x.tec,x.regiao,`${x.ocup}/${x.cap}`,`${livres} livre(s)`,`${x.dist||0} m`,'Clique p/ editar'];
+    });
+    o.querySelector('#cto-list').innerHTML=tbl(['Código CTO/POP','Tecnologia','Região/Bairro','Ocupação','Disponível','Distância','Ação'],ctoRows,[],[3,5]);
+
+    const fxRows=FAIXAS.map(f=>[`${f.ini} a ${f.fim}`,`${f.cidade}/${f.uf}`,f.tec,f.cto||'—','Clique p/ remover']);
+    o.querySelector('#fx-list').innerHTML=tbl(['Faixa de CEP','Cidade/UF','Tecnologia','CTO Vinculada','Ação'],fxRows);
+
+    o.querySelectorAll('#cto-list tbody tr[data-i]').forEach(tr=>{
+      tr.onclick=()=>{
+        const idx=+tr.dataset.i,item=CTOS[idx];if(!item)return;
+        modal('Editar CTO / POP — '+esc(item.cod),
+          `<div class="r"><label>Tecnologia:</label><select id="ec-tec"><option ${item.tec==='FIBRA'?'selected':''}>FIBRA</option><option ${item.tec==='RÁDIO'?'selected':''}>RÁDIO</option></select><label>Região:</label><input id="ec-reg" class="f" value="${esc(item.regiao)}"></div>
+           <div class="r"><label>Capacidade:</label><input id="ec-cap" type="number" min="1" max="256" style="width:80px" value="${+item.cap||16}"><label>Portas Ocupadas:</label><input id="ec-oc" type="number" min="0" max="256" style="width:80px" value="${+item.ocup||0}"><label>Distância (m):</label><input id="ec-dt" type="number" min="0" max="50000" style="width:90px" value="${+item.dist||0}"></div>`,
+          [['Salvar',m=>{
+            const cap=Math.max(1,parseInt(m.querySelector('#ec-cap').value,10)||16);
+            const ocup=Math.max(0,parseInt(m.querySelector('#ec-oc').value,10)||0);
+            if(ocup>cap)return toast('Portas ocupadas não podem ultrapassar a capacidade da CTO.',1),false;
+            item.tec=m.querySelector('#ec-tec').value;
+            item.regiao=m.querySelector('#ec-reg').value.trim().toUpperCase()||item.regiao;
+            item.cap=cap;item.ocup=ocup;
+            item.dist=Math.max(0,parseInt(m.querySelector('#ec-dt').value,10)||0);
+            saveRede();alog(`CTO atualizada: ${item.cod} (${item.ocup}/${item.cap})`);toast(`CTO ${item.cod} atualizada.`);renderAll(o);
+          }],['Excluir CTO',()=>{
+            if(FAIXAS.some(f=>f.cto===item.cod))return toast('Há faixa de CEP vinculada a esta CTO. Remova ou altere a faixa primeiro.',1),false;
+            CTOS.splice(idx,1);saveRede();alog(`CTO removida: ${item.cod}`);toast(`CTO ${item.cod} removida.`);renderAll(o);
+          }],['Cancelar']]);
+      };
+    });
+
+    o.querySelectorAll('#fx-list tbody tr[data-i]').forEach(tr=>{
+      tr.onclick=()=>{
+        const idx=+tr.dataset.i,fx=FAIXAS[idx];if(!fx)return;
+        modal('Remover Faixa de CEP',`Remover a faixa <b>${esc(fx.ini)}</b> até <b>${esc(fx.fim)}</b> (${esc(fx.cidade+'/'+fx.uf)})?`,
+          [['Remover',()=>{FAIXAS.splice(idx,1);saveRede();alog(`Faixa de CEP removida: ${fx.ini}-${fx.fim}`);toast('Faixa de CEP removida.');renderAll(o)}],['Cancelar']]);
+      };
+    });
+  };
+
+  const o=modal('Administração — Cadastro de CTOs e Faixas de CEP (ADMIN)',
+    `<fieldset><legend>Nova CTO / POP</legend>
+      <div class="r"><label>Código:</label><input id="nc-cod" class="w1" placeholder="ex: CTO-81010-02"><label>Tecnologia:</label><select id="nc-tec"><option>FIBRA</option><option>RÁDIO</option></select><label>Região/Bairro:</label><input id="nc-reg" class="f" placeholder="ex: PORTÃO"></div>
+      <div class="r"><label>Capacidade:</label><input id="nc-cap" type="number" min="1" max="256" value="16" style="width:76px"><label>Ocupadas:</label><input id="nc-oc" type="number" min="0" max="256" value="0" style="width:76px"><label>Distância (m):</label><input id="nc-dt" type="number" min="0" max="50000" value="100" style="width:86px"><button class="b" type="button" id="nc-add">+ Cadastrar CTO</button></div>
+     </fieldset>
+     <fieldset><legend>CTOs e POPs Cadastrados</legend><div id="cto-list" class="sc" style="max-height:135px;margin-top:4px"></div></fieldset>
+     <fieldset><legend>Nova Faixa de CEP Atendida</legend>
+      <div class="r"><label>CEP Inicial:</label><input id="fx-ini" class="w1" maxlength="9" placeholder="00000-000"><label>CEP Final:</label><input id="fx-fim" class="w1" maxlength="9" placeholder="00000-000"><label>Cidade:</label><input id="fx-cid" class="f" value="CURITIBA"><label>UF:</label><select id="fx-uf">${UFS.map(u=>`<option ${u==='PR'?'selected':''}>${u}</option>`).join('')}</select></div>
+      <div class="r"><label>Tecnologia:</label><select id="fx-tec"><option>FIBRA</option><option>RÁDIO</option></select><label>CTO Vinculada:</label><select id="fx-cto" class="f"></select><button class="b" type="button" id="fx-add">+ Adicionar Faixa</button></div>
+     </fieldset>
+     <fieldset><legend>Faixas de CEP Atendidas</legend><div id="fx-list" class="sc" style="max-height:135px;margin-top:4px"></div></fieldset>`,
+    [['Restaurar Padrão',()=>{
+      CTOS=JSON.parse(JSON.stringify(DEF_CTOS));
+      FAIXAS=JSON.parse(JSON.stringify(DEF_FAIXAS));
+      saveRede();alog('CTOs e faixas de CEP restauradas ao padrão');toast('CTOs e faixas padrão restauradas.');renderAll(o);return false;
+    }],['Fechar']]);
+
+  o.querySelector('#nc-cod').oninput=e=>e.target.value=e.target.value.toUpperCase();
+  o.querySelector('#nc-reg').oninput=e=>e.target.value=e.target.value.toUpperCase();
+  o.querySelector('#fx-ini').oninput=e=>e.target.value=mCep(e.target.value);
+  o.querySelector('#fx-fim').oninput=e=>e.target.value=mCep(e.target.value);
+  o.querySelector('#fx-cid').oninput=e=>e.target.value=e.target.value.toUpperCase();
+
+  o.querySelector('#nc-add').onclick=()=>{
+    const cod=o.querySelector('#nc-cod').value.trim().toUpperCase();
+    const tec=o.querySelector('#nc-tec').value;
+    const regiao=o.querySelector('#nc-reg').value.trim().toUpperCase();
+    const cap=Math.max(1,parseInt(o.querySelector('#nc-cap').value,10)||16);
+    const ocup=Math.max(0,parseInt(o.querySelector('#nc-oc').value,10)||0);
+    const dist=Math.max(0,parseInt(o.querySelector('#nc-dt').value,10)||100);
+    if(!cod||cod.length<3)return toast('Informe o código da CTO/POP.',1);
+    if(!regiao)return toast('Informe a região ou bairro da CTO.',1);
+    if(ocup>cap)return toast('Portas ocupadas não podem ser maiores que a capacidade.',1);
+    if(CTOS.some(x=>x.cod===cod))return toast('Já existe uma CTO/POP com esse código.',1);
+    CTOS.push({cod,tec,regiao,cap,ocup,dist});
+    saveRede();alog(`CTO cadastrada: ${cod} (${tec} — ${regiao})`);
+    o.querySelector('#nc-cod').value='';o.querySelector('#nc-reg').value='';
+    toast(`CTO ${cod} cadastrada.`);renderAll(o);
+  };
+
+  o.querySelector('#fx-add').onclick=()=>{
+    const dIni=dg(o.querySelector('#fx-ini').value),dFim=dg(o.querySelector('#fx-fim').value);
+    const cidade=o.querySelector('#fx-cid').value.trim().toUpperCase(),uf=o.querySelector('#fx-uf').value;
+    const tec=o.querySelector('#fx-tec').value,cto=o.querySelector('#fx-cto').value;
+    if(dIni.length!==8||dFim.length!==8)return toast('Informe CEP Inicial e CEP Final válidos (8 dígitos cada).',1);
+    if(dIni>dFim)return toast('CEP Inicial deve ser menor ou igual ao CEP Final.',1);
+    if(!cidade)return toast('Informe a cidade da faixa de CEP.',1);
+    if(!cto)return toast('Selecione uma CTO vinculada para a faixa.',1);
+    FAIXAS.push({ini:mCep(dIni),fim:mCep(dFim),cidade,uf,tec,cto});
+    saveRede();alog(`Faixa de CEP adicionada: ${mCep(dIni)} a ${mCep(dFim)} (${cto})`);
+    o.querySelector('#fx-ini').value='';o.querySelector('#fx-fim').value='';
+    toast('Faixa de CEP cadastrada.');renderAll(o);
+  };
+
+  renderAll(o);
+}
+
+// ===== Módulo Atendimento =====
+const ASSUNTOS=['Sem conexão com a internet','Lentidão / oscilação de sinal','Solicitação de instalação','Mudança de plano','Mudança de endereço','Segunda via de fatura','Negociação financeira','Cancelamento de contrato','Dúvidas gerais'];
+const ucOpts=c=>{
+  const ucs=c.ucs||[];
+  if(!ucs.length)return '<option value="—">Sem contrato vinculado</option>';
+  return ucs.map((u,idx)=>`<option value="${esc(u.uc)}" ${idx===ucS?'selected':''}>${esc(u.uc)} — ${esc(u.desc)} (${esc(u.sit)})</option>`).join('');
+};
+const areaOpts=(selVal,includeAll=false)=>{
+  const curVal=selVal||'Atendimento N1';
+  const base=includeAll?AREAS_TRAT:(AREAS_TRAT.includes(curVal)?AREAS_TRAT:[curVal,...AREAS_TRAT]);
+  const allOpt=includeAll?`<option value="">Todas as áreas</option>`:'';
+  return allOpt+base.map(a=>`<option value="${esc(a)}" ${!includeAll&&a===curVal?'selected':''}>${esc(a)}</option>`).join('');
+};
+
+function abrirAtend(){
+  if(lvl('Atendimento')==='Sem acesso')return toast('Seu perfil não tem acesso ao Atendimento.',1);
+  if(!canWrite('Atendimento'))return toast('Seu perfil permite apenas consulta no Atendimento.',1);
+  if(mode!=='v')return toast('Conclua ou cancele a edição cadastral antes de abrir atendimento.',1);
+  const c=L[cur];if(!c)return toast('Nenhum cliente selecionado.',1);
+  const prot=genProt();
+  modal('Abrir Atendimento — '+esc(c.nome),
+    `<div class="r"><label>Protocolo:</label><input id="ap-p" value="${prot}" disabled style="font-weight:700;width:140px"><label>Cliente:</label><input value="${esc(c.cod+' - '+c.nome)}" disabled class="f"></div>
+     <div class="r"><label>Contrato:</label><select id="ap-uc" class="f">${ucOpts(c)}</select><label>Prioridade:</label><select id="ap-pr" class="w1"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div>
+     <div class="r"><label>Assunto:</label><select id="ap-as" class="f">${ASSUNTOS.map(x=>`<option>${x}</option>`).join('')}</select></div>
+     <div class="r"><label>Área Direcionada:</label><select id="ap-ar" class="f">${areaOpts('Atendimento N1')}</select><label>Data Final Tratativa:</label><input id="ap-pz" type="date"></div>
+     <div class="r"><label>Descrição / Relato:</label></div>
+     <textarea id="ap-rel" rows="4" style="width:100%" placeholder="Descreva a solicitação ou ocorrência relatada pelo cliente..."></textarea>`,
+    [['Registrar Atendimento',o=>{
+      const rel=o.querySelector('#ap-rel').value.trim();
+      if(!rel)return toast('Informe a descrição do atendimento.',1),o.querySelector('#ap-rel').focus(),false;
+      const area=o.querySelector('#ap-ar').value;
+      const prazo=o.querySelector('#ap-pz').value||'';
+      const item={p:prot,d:hoje(),uc:o.querySelector('#ap-uc').value,prio:o.querySelector('#ap-pr').value,a:o.querySelector('#ap-as').value,area,prazo,s:'Aberto',rel,notas:[`${now()} — Protocolo aberto por ${(SES&&SES.login)||'admin'} | Área: ${area}${prazo?' | Prazo: '+br(prazo):''}`]};
+      c.atend=c.atend||[];c.atend.unshift(item);
+      logCli(c,`Atendimento aberto: ${prot} (${item.a}) → ${area}${prazo?' até '+br(prazo):''}`);save();load();toast(`Protocolo ${prot} registrado com sucesso.`);
+    }],['Cancelar']]);
+}
+
+function consultarProtocolo(apenasPendentes){
+  if(lvl('Atendimento')==='Sem acesso')return toast('Seu perfil não tem acesso ao Atendimento.',1);
+  const all=[];
+  L.forEach((c,ci)=>(c.atend||[]).forEach((a,ai)=>{if(!apenasPendentes||a.s!=='Encerrado')all.push({ci,ai,c,a})}));
+  const titulo=apenasPendentes?'Atendimentos Pendentes (Toda a Base)':'Consultar Protocolo';
+  const o=modal(titulo,
+    `<div class="r"><label>Filtrar:</label><input id="pq" class="f" placeholder="Nº do protocolo, cliente, CPF/CNPJ, contrato ou assunto..."></div>
+     <div class="r"><label>Área Direcionada:</label><select id="pq-area" class="f">${areaOpts('',true)}</select><label>Situação do Prazo:</label><select id="pq-prazo"><option value="">Todos os prazos</option><option value="vencido">Vencidos</option><option value="no_prazo">No prazo</option><option value="sem_prazo">Sem prazo</option></select><button type="button" class="b" id="pq-limpar">Limpar Filtros</button></div>
+     <div id="pr" class="sc" style="max-height:280px;margin-top:6px"></div>
+     <p class="hint">Clique em um registro para abrir o protocolo, direcionar área, definir prazo ou encerrar.</p>`,
+    [['Fechar']]);
+  const q=o.querySelector('#pq'),selArea=o.querySelector('#pq-area'),selPrazo=o.querySelector('#pq-prazo'),btnLimpar=o.querySelector('#pq-limpar'),r=o.querySelector('#pr');
+  const render=()=>{
+    const s=q.value.trim().toLowerCase(),d=dg(s),fArea=selArea.value,fPrazo=selPrazo.value;
+    const fil=all.filter(({c,a})=>{
+      const areaAt=a.area||'Atendimento N1';
+      if(fArea&&areaAt!==fArea)return false;
+      if(fPrazo&&sitPrazo(a)!==fPrazo)return false;
+      if(!s)return true;
+      return a.p.toLowerCase().includes(s)||c.nome.toLowerCase().includes(s)||(d&&dg(c.cpf).includes(d))||(a.uc||'').includes(s)||a.a.toLowerCase().includes(s)||areaAt.toLowerCase().includes(s)||fmtPrazo(a.prazo).toLowerCase().includes(s)||a.s.toLowerCase().includes(s);
+    });
+    r.innerHTML=tbl(['Protocolo','Data','Cliente','Contrato','Assunto','Área','Prazo','Status'],fil.map(x=>[x.a.p,x.a.d,x.c.nome,x.a.uc||'—',x.a.a,x.a.area||'Atendimento N1',fmtPrazo(x.a.prazo),x.a.s]),fil.map((_,idx)=>idx));
+    r.onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const hit=fil[+tr.dataset.i];if(!hit)return;o.close();cur=hit.ci;load();atDet(hit.ci,hit.ai)};
+  };
+  q.oninput=render;selArea.onchange=render;selPrazo.onchange=render;
+  btnLimpar.onclick=()=>{q.value='';selArea.value='';selPrazo.value='';render()};
+  render();
+}
+
+function historicoAtendCli(){
+  if(lvl('Atendimento')==='Sem acesso')return toast('Seu perfil não tem acesso ao Atendimento.',1);
+  const c=L[cur];if(!c)return toast('Nenhum cliente selecionado.',1);
+  const ats=c.atend||[];
+  const o=modal('Histórico de Atendimentos — '+esc(c.nome),
+    tbl(['Protocolo','Data','Contrato','Prioridade','Assunto','Área','Prazo','Status'],ats.map(a=>[a.p,a.d,a.uc||'—',a.prio||'Normal',a.a,a.area||'Atendimento N1',fmtPrazo(a.prazo),a.s]),ats.map((_,i)=>i))+
+    '<p class="hint">Clique em uma linha para visualizar detalhes, direcionar área, definir prazo ou encerrar.</p>',
+    [['+ Abrir Atendimento',()=>{o.close();abrirAtend()}],['Fechar']]);
+  o.onclick=e=>{const tr=e.target.closest('tr[data-i]');if(tr){o.close();atDet(cur,+tr.dataset.i)}};
+}
+
+function atDet(ci,ai){
+  const c=L[ci],a=c&&c.atend&&c.atend[ai];if(!a)return;
+  const encerrado=a.s==='Encerrado',ew=canWrite('Atendimento'),btns=[];
+  const areaAtual=a.area||'Atendimento N1';
+  const prazoAtual=a.prazo||'';
+  if(!encerrado&&ew){
+    btns.push(['Registrar Tratativa',o=>{
+      const txt=o.querySelector('#at-nova').value.trim();
+      const novaArea=o.querySelector('#at-area').value;
+      const novoPrazo=o.querySelector('#at-prazo').value||'';
+      const mudouArea=novaArea!==areaAtual;
+      const mudouPrazo=novoPrazo!==prazoAtual;
+      if(!txt&&!mudouArea&&!mudouPrazo)return toast('Informe uma tratativa ou altere a área / data final de tratativa.',1),o.querySelector('#at-nova').focus(),false;
+      a.area=novaArea;
+      a.prazo=novoPrazo;
+      a.notas=a.notas||[];
+      const partes=[];
+      if(txt)partes.push(txt);
+      if(mudouArea)partes.push(`Direcionado para: ${novaArea}`);
+      if(mudouPrazo)partes.push(`Data final de tratativa: ${novoPrazo?br(novoPrazo):'sem prazo'}`);
+      a.notas.unshift(`${now()} (${(SES&&SES.login)||'admin'}): ${partes.join(' | ')}`);
+      if(a.s==='Aberto')a.s='Em andamento';
+      logCli(c,`Tratativa no protocolo ${a.p} [${novaArea}${novoPrazo?' — prazo '+br(novoPrazo):''}]`);save();load();toast('Tratativa e direcionamento atualizados.');
+    }]);
+    btns.push(['Encerrar Protocolo',o=>{
+      const txt=o.querySelector('#at-nova').value.trim();
+      const novaArea=o.querySelector('#at-area').value;
+      const novoPrazo=o.querySelector('#at-prazo').value||'';
+      a.area=novaArea;
+      a.prazo=novoPrazo;
+      a.notas=a.notas||[];
+      a.notas.unshift(`${now()} (${(SES&&SES.login)||'admin'}): Encerrado (${novaArea}${novoPrazo?', prazo '+br(novoPrazo):''})${txt?' — '+txt:''}`);
+      a.s='Encerrado';logCli(c,`Protocolo encerrado: ${a.p} [${novaArea}]`);save();load();toast(`Protocolo ${a.p} encerrado.`);
+    }]);
+  }
+  if(canWrite('Ordem de Serviço'))btns.push(['Abrir OS vinculada',()=>{abrirOS(a.a,a.p)}]);
+  btns.push(['Fechar']);
+  modal(`Protocolo ${esc(a.p)} — ${esc(c.nome)}`,
+    `<div class="r"><label>Data:</label><span>${esc(a.d)}</span><label>Contrato:</label><b>${esc(a.uc||'—')}</b><label>Prioridade:</label><span>${esc(a.prio||'Normal')}</span><label>Status:</label><span class="tag">${esc(a.s)}</span></div>
+     <div class="r"><label>Assunto:</label><b>${esc(a.a)}</b><label>Área Atual:</label><span class="tag">${esc(areaAtual)}</span><label>Prazo Final:</label><b>${esc(fmtPrazo(prazoAtual))}</b></div>
+     <div class="r"><label>Relato inicial:</label></div>
+     <div class="boxn">${esc(a.rel||'Sem descrição registrada.')}</div>
+     ${(!encerrado&&ew)?`<fieldset style="margin-top:8px"><legend>Direcionamento para Tratamento Específico e Prazo</legend>
+       <div class="r"><label>Direcionar para Área:</label><select id="at-area" class="f">${areaOpts(areaAtual)}</select><label>Data Final Tratativa:</label><input id="at-prazo" type="date" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(prazoAtual)?prazoAtual:'')}"></div>
+       <div class="hint">Defina a área especializada e o prazo limite de resolução antes de salvar a tratativa ou encerrar.</div>
+     </fieldset>`:''}
+     <div class="r" style="margin-top:8px"><label>Histórico de tratativas:</label></div>
+     <div class="boxn">${(a.notas&&a.notas.length)?a.notas.map(n=>`<div>• ${esc(n)}</div>`).join(''):'<div>Nenhuma tratativa registrada.</div>'}</div>
+     ${(!encerrado&&ew)?`<div class="r" style="margin-top:8px"><label>Nova tratativa / Parecer de encerramento:</label></div><textarea id="at-nova" rows="2" style="width:100%" placeholder="Informe o andamento, encaminhamento ou solução aplicada..."></textarea>`:''}`,
+    btns);
+}
+
+// ===== Módulo Ordem de Serviço (OS) & Serviços =====
+const TIPOS_OS=['Instalação','Suporte Técnico','Mudança de Plano','Mudança de Endereço','Cancelamento'];
+const TECNICOS=['Carlos Mendes','Rafael Lima','Diego Ferreira','Marcos Oliveira','Equipe Terceirizada'];
+
+function buscarFaixaPorCep(cepStr,cidadeStr,ufStr){
+  const cepNum=dg(cepStr);
+  if(cepNum.length!==8)return null;
+  const cidade=(cidadeStr||'').trim().toUpperCase();
+  const uf=(ufStr||'').trim().toUpperCase();
+  return FAIXAS.find(f=>{
+    const i=dg(f.ini),fim=dg(f.fim);
+    const ufOk=!f.uf||f.uf.toUpperCase()===uf;
+    const cidOk=!f.cidade||f.cidade.toUpperCase()===cidade;
+    return cepNum>=i&&cepNum<=fim&&ufOk&&cidOk;
+  })||FAIXAS.find(f=>{
+    const i=dg(f.ini),fim=dg(f.fim);
+    return cepNum>=i&&cepNum<=fim;
+  })||null;
+}
+
+function avaliarViabilidade(dados,contrato){
+  const cepNum=dg(dados.cep);
+  const tecPlano=(contrato&&contrato.classe)||'FIBRA';
+  const faixa=buscarFaixaPorCep(dados.cep,dados.cidade,dados.uf);
+
+  if(!faixa){
+    return {
+      ok:false,
+      cls:'no',
+      status:'INVIÁVEL TECNICAMENTE',
+      ctoCod:'',
+      cto:'Nenhuma faixa de CEP cadastrada',
+      dist:'Sem cobertura registrada na base',
+      detalhe:`O CEP ${dados.cep} (${dados.cidade||'localidade'}/${dados.uf}) não consta nas faixas de CEP atendidas em Administração → CTOs e Faixas de CEP.`
+    };
+  }
+
+  const cto=CTOS.find(x=>x.cod===faixa.cto)||null;
+  if(!cto){
+    return {
+      ok:false,
+      cls:'no',
+      status:'INVIÁVEL TECNICAMENTE',
+      ctoCod:faixa.cto||'',
+      cto:faixa.cto||'CTO não encontrada',
+      dist:'Cadastro de rede incompleto',
+      detalhe:`A faixa ${faixa.ini} a ${faixa.fim} referencia a CTO "${faixa.cto}", que não está cadastrada em Administração → CTOs e Faixas de CEP.`
+    };
+  }
+
+  const livres=Math.max(0,(+cto.cap||0)-(+cto.ocup||0));
+  const distStr=`${cto.dist||0} m (${cto.regiao||faixa.cidade})`;
+  const ctoResumo=`${cto.cod} (${livres}/${cto.cap} portas livres — ${cto.tec})`;
+
+  if(livres===0){
+    const altTec=CTOS.find(x=>x.tec!==tecPlano&&Math.max(0,(+x.cap||0)-(+x.ocup||0))>0);
+    return {
+      ok:true,
+      cls:'warn',
+      status:'VIÁVEL COM RESSALVA (CTO SEM PORTA LIVRE)',
+      ctoCod:cto.cod,
+      cto:ctoResumo,
+      dist:distStr,
+      detalhe:`A ${cto.cod} está com ${cto.ocup}/${cto.cap} portas ocupadas para ${tecPlano}. Requer ampliação de splitter/porta ou migração${altTec?' para '+altTec.tec+' ('+altTec.cod+')':''}.`
+    };
+  }
+
+  if(faixa.tec!==tecPlano||cto.tec!==tecPlano){
+    return {
+      ok:true,
+      cls:'warn',
+      status:'VIÁVEL COM RESSALVA (ADAPTAÇÃO DE TECNOLOGIA)',
+      ctoCod:cto.cod,
+      cto:ctoResumo,
+      dist:distStr,
+      detalhe:`Cobertura confirmada na ${cto.cod}, porém o plano atual é ${tecPlano} e a faixa/CTO opera em ${cto.tec}. Confirmar adequação de plano na mudança.`
+    };
+  }
+
+  return {
+    ok:true,
+    cls:'ok',
+    status:'VIÁVEL TECNICAMENTE',
+    ctoCod:cto.cod,
+    cto:ctoResumo,
+    dist:distStr,
+    detalhe:`Viabilidade aprovada na faixa ${faixa.ini} a ${faixa.fim} para ${dados.log}, ${dados.num} — ${dados.bairro} (${dados.cidade}/${dados.uf}).`
+  };
+}
+
+function resolverCtoParaOS(tipo,cliente,viabAtual,novoEnd){
+  if(tipo==='Mudança de Endereço'&&viabAtual&&viabAtual.ctoCod){
+    return CTOS.find(x=>x.cod===viabAtual.ctoCod)||null;
+  }
+  const refEnd=(tipo==='Mudança de Endereço'&&novoEnd)?novoEnd:cliente;
+  const faixa=buscarFaixaPorCep(refEnd.cep,refEnd.cidade,refEnd.uf);
+  if(faixa&&faixa.cto){
+    const hit=CTOS.find(x=>x.cod===faixa.cto);
+    if(hit)return hit;
+  }
+  const bairro=(refEnd.bairro||'').trim().toUpperCase();
+  const cidade=(refEnd.cidade||'').trim().toUpperCase();
+  return CTOS.find(x=>bairro&&String(x.regiao||'').toUpperCase().includes(bairro))
+    ||CTOS.find(x=>cidade&&String(x.regiao||'').toUpperCase().includes(cidade))
+    ||null;
+}
+
+function reservarPortaCto(cto,os,cliente){
+  if(!cto||!os)return false;
+  const livres=Math.max(0,(+cto.cap||0)-(+cto.ocup||0));
+  if(livres<=0){
+    os.ctoCod=cto.cod;
+    os.portaReservada=false;
+    return false;
+  }
+  cto.ocup=(+cto.ocup||0)+1;
+  os.ctoCod=cto.cod;
+  os.portaReservada=true;
+  saveRede();
+  logCli(cliente,`Porta reservada na ${cto.cod} (${cto.ocup}/${cto.cap}) — ${os.num} (${os.tipo})`);
+  return true;
+}
+
+function liberarPortaCto(os,cliente){
+  if(!os||!os.portaReservada||!os.ctoCod)return false;
+  const cto=CTOS.find(x=>x.cod===os.ctoCod);
+  if(cto&&(+cto.ocup||0)>0){
+    cto.ocup=(+cto.ocup||0)-1;
+    saveRede();
+    logCli(cliente,`Porta liberada na ${cto.cod} (${cto.ocup}/${cto.cap}) — ${os.num} cancelada`);
+  }
+  os.portaReservada=false;
+  return true;
+}
+
+function abrirOS(tipoPreset,protRef){
+  if(lvl('Ordem de Serviço')==='Sem acesso')return toast('Seu perfil não tem acesso a Ordem de Serviço.',1);
+  if(!canWrite('Ordem de Serviço'))return toast('Seu perfil permite apenas consulta em Ordem de Serviço.',1);
+  if(mode!=='v')return toast('Conclua ou cancele a edição cadastral antes de abrir OS.',1);
+  const c=L[cur];if(!c)return toast('Nenhum cliente selecionado.',1);
+  const numOS=genOS(),dtHoje=iso(new Date());
+  const optsTipo=TIPOS_OS.map(t=>`<option ${tipoPreset&&t.toLowerCase()===tipoPreset.toLowerCase()?'selected':''}>${t}</option>`).join('');
+  let viabAtual=null,assinaturaViab='';
+
+  const o=modal('Abrir Ordem de Serviço — '+esc(c.nome),
+    `<div class="r"><label>Nº da OS:</label><input value="${numOS}" disabled style="font-weight:700;width:120px"><label>Contrato:</label><select id="os-uc" class="f">${ucOpts(c)}</select></div>
+     <div class="r"><label>Tipo de Serviço:</label><select id="os-tp" class="f">${optsTipo}</select><label>Agendamento:</label><input id="os-ag" type="date" value="${dtHoje}"></div>
+     <div class="r"><label>Técnico:</label><select id="os-tec" class="f">${TECNICOS.map(t=>`<option>${t}</option>`).join('')}</select>${protRef?`<label>Protocolo:</label><input value="${esc(protRef)}" disabled class="w1">`:''}</div>
+     <div class="r"><label>Endereço Atual:</label><input value="${esc([c.log,c.num,c.bairro,c.cidade+'/'+c.uf].filter(Boolean).join(', '))}" disabled class="f"></div>
+     <fieldset id="os-mud-box" style="display:none;margin-top:6px"><legend>Novo Endereço &amp; Viabilidade Técnica</legend>
+       <div class="r"><label>Novo CEP *:</label><input id="os-cep" class="w1" maxlength="9" placeholder="00000-000"><button class="b" type="button" id="os-cepB">🔍 ViaCEP</button><label>Logradouro *:</label><input id="os-log" class="f"><label>Número *:</label><input id="os-num" style="width:76px"></div>
+       <div class="r"><label>Complemento:</label><input id="os-comp" class="w1"><label>Bairro *:</label><input id="os-bairro" class="f"><label>Cidade *:</label><input id="os-cidade" class="f"><label>UF:</label><select id="os-uf">${UFS.map(u=>`<option ${u===(c.uf||'PR')?'selected':''}>${u}</option>`).join('')}</select></div>
+       <div class="r"><button class="b" type="button" id="os-viabB">📡 Verificar Viabilidade Técnica</button><span class="hint">Consulta CTOs e faixas de CEP cadastradas na Administração.</span></div>
+       <div id="os-viabRes" class="viab" style="display:none"></div>
+     </fieldset>
+     <div class="r"><label>Instruções para equipe de campo:</label></div>
+     <textarea id="os-desc" rows="3" style="width:100%" placeholder="Detalhes técnicos, equipamentos necessários, ponto de referência...">${protRef?'Gerada a partir do protocolo '+protRef+'. ':''}</textarea>`,
+    [['Gerar Ordem de Serviço',m=>{
+      const tp=m.querySelector('#os-tp').value;
+      const desc=m.querySelector('#os-desc').value.trim();
+      let descFinal=desc;
+      let nd=null;
+
+      if(tp==='Mudança de Endereço'){
+        nd=lerNovoEnd();
+        if(dg(nd.cep).length!==8)return toast('Informe o novo CEP completo (8 dígitos).',1),m.querySelector('#os-cep').focus(),false;
+        if(!nd.log)return toast('Informe o novo logradouro.',1),m.querySelector('#os-log').focus(),false;
+        if(!nd.num)return toast('Informe o número do novo endereço.',1),m.querySelector('#os-num').focus(),false;
+        if(!nd.bairro)return toast('Informe o bairro do novo endereço.',1),m.querySelector('#os-bairro').focus(),false;
+        if(!nd.cidade)return toast('Informe a cidade do novo endereço.',1),m.querySelector('#os-cidade').focus(),false;
+        const assAtual=getAssinatura(nd);
+        if(!viabAtual||assinaturaViab!==assAtual){
+          return toast('Clique em "Verificar Viabilidade Técnica" para o novo endereço antes de gerar a OS.',1),m.querySelector('#os-viabB').focus(),false;
+        }
+        if(!viabAtual.ok){
+          return toast('Não é possível gerar pedido de mudança de endereço: localidade inviável tecnicamente.',1),false;
+        }
+        const endNovoStr=`${nd.log}, ${nd.num}${nd.comp?' ('+nd.comp+')':''} — ${nd.bairro}, ${nd.cidade}/${nd.uf} — CEP ${nd.cep}`;
+        descFinal=`[MUDANÇA DE ENDEREÇO] Novo endereço: ${endNovoStr} | Viabilidade: ${viabAtual.status} (${viabAtual.cto} — ${viabAtual.dist}). ${desc}`.trim();
+      }else if(!desc){
+        return toast('Informe as instruções técnicas da OS.',1),m.querySelector('#os-desc').focus(),false;
+      }
+
+      const item={num:numOS,d:hoje(),ag:br(m.querySelector('#os-ag').value)||hoje(),uc:m.querySelector('#os-uc').value,tipo:tp,tec:m.querySelector('#os-tec').value,s:'Programada',desc:descFinal,laudo:'',ctoCod:'',portaReservada:false};
+      let msgExtra='';
+      if(tp==='Instalação'||tp==='Mudança de Endereço'){
+        const ctoAlvo=resolverCtoParaOS(tp,c,viabAtual,nd);
+        if(ctoAlvo){
+          const res=reservarPortaCto(ctoAlvo,item,c);
+          msgExtra=res?` Porta reservada na ${ctoAlvo.cod} (${ctoAlvo.ocup}/${ctoAlvo.cap}).`:` Atenção: ${ctoAlvo.cod} sem porta livre (${ctoAlvo.ocup}/${ctoAlvo.cap}).`;
+        }else{
+          msgExtra=' Aviso: nenhuma CTO vinculada encontrada para reserva automática.';
+        }
+      }
+      c.os=c.os||[];c.os.unshift(item);
+      logCli(c,`OS aberta: ${numOS} (${item.tipo})${item.ctoCod?' ['+item.ctoCod+(item.portaReservada?' — porta reservada':' — sem porta')+']':''}`);
+      save();toast(`${numOS} gerada e programada para ${item.ag}.${msgExtra}`);
+    }],['Cancelar']]);
+
+  const mudBox=o.querySelector('#os-mud-box'),tpSel=o.querySelector('#os-tp'),ucSel=o.querySelector('#os-uc');
+  const cepEl=o.querySelector('#os-cep'),logEl=o.querySelector('#os-log'),numEl=o.querySelector('#os-num');
+  const compEl=o.querySelector('#os-comp'),baiEl=o.querySelector('#os-bairro'),cidEl=o.querySelector('#os-cidade'),ufEl=o.querySelector('#os-uf');
+  const viabBox=o.querySelector('#os-viabRes');
+
+  const lerNovoEnd=()=>({
+    cep:cepEl.value.trim(),
+    log:logEl.value.trim().toUpperCase(),
+    num:numEl.value.trim().toUpperCase(),
+    comp:compEl.value.trim().toUpperCase(),
+    bairro:baiEl.value.trim().toUpperCase(),
+    cidade:cidEl.value.trim().toUpperCase(),
+    uf:ufEl.value.trim().toUpperCase()
+  });
+  const getAssinatura=nd=>[ucSel.value,nd.cep,nd.log,nd.num,nd.bairro,nd.cidade,nd.uf].join('|');
+  const resetViab=()=>{viabAtual=null;assinaturaViab='';viabBox.style.display='none'};
+
+  const syncMudUI=()=>{
+    const isMud=tpSel.value==='Mudança de Endereço';
+    mudBox.style.display=isMud?'':'none';
+    if(!isMud)resetViab();
+  };
+  tpSel.onchange=syncMudUI;
+  ucSel.onchange=resetViab;
+  cepEl.oninput=e=>{e.target.value=mCep(e.target.value);resetViab()};
+  [logEl,numEl,compEl,baiEl,cidEl].forEach(el=>el.oninput=e=>{e.target.value=e.target.value.toUpperCase();resetViab()});
+  ufEl.onchange=resetViab;
+
+  o.querySelector('#os-cepB').onclick=async()=>{
+    const cep=dg(cepEl.value);
+    if(cep.length!==8)return toast('Informe um CEP válido com 8 dígitos.',1);
+    try{
+      const r=await fetch(`https://viacep.com.br/ws/${cep}/json/`),d=await r.json();
+      if(d.erro)return toast('CEP não encontrado no ViaCEP.',1);
+      logEl.value=(d.logradouro||'').toUpperCase();
+      baiEl.value=(d.bairro||'').toUpperCase();
+      cidEl.value=(d.localidade||'').toUpperCase();
+      if(d.uf)ufEl.value=d.uf;
+      resetViab();
+      toast('Novo endereço preenchido via ViaCEP. Agora clique em Verificar Viabilidade Técnica.');
+    }catch(e){toast('Sem conexão com o ViaCEP; preencha o endereço manualmente.',1)}
+  };
+
+  o.querySelector('#os-viabB').onclick=()=>{
+    const nd=lerNovoEnd();
+    if(dg(nd.cep).length!==8)return toast('Informe o novo CEP com 8 dígitos para verificar viabilidade.',1),cepEl.focus();
+    if(!nd.log||!nd.num||!nd.bairro||!nd.cidade)return toast('Preencha Logradouro, Número, Bairro e Cidade do novo endereço.',1);
+    const contrato=(c.ucs||[]).find(u=>u.uc===ucSel.value)||null;
+    viabAtual=avaliarViabilidade(nd,contrato);
+    assinaturaViab=getAssinatura(nd);
+    viabBox.className='viab '+viabAtual.cls;
+    viabBox.style.display='block';
+    viabBox.innerHTML=`<b>${viabAtual.ok?'✅':'❌'} ${esc(viabAtual.status)}</b><br><b>Ponto de Rede:</b> ${esc(viabAtual.cto)} — ${esc(viabAtual.dist)}<br>${esc(viabAtual.detalhe)}`;
+    if(!viabAtual.ok)toast('Endereço sem viabilidade técnica para mudança.',1);
+  };
+
+  syncMudUI();
+}
+
+function listarOS(filtroStatus){
+  if(lvl('Ordem de Serviço')==='Sem acesso')return toast('Seu perfil não tem acesso a Ordem de Serviço.',1);
+  const all=[];
+  L.forEach((c,ci)=>(c.os||[]).forEach((os,oi)=>{if(!filtroStatus||os.s===filtroStatus)all.push({ci,oi,c,os})}));
+  const titulo=filtroStatus?`Ordens de Serviço — ${filtroStatus}`:'Consultar Ordens de Serviço';
+  const o=modal(titulo,
+    `<div class="r"><label>Pesquisar:</label><input id="oq" class="f" placeholder="Nº OS, cliente, contrato, técnico, tipo ou status..."><button class="b" type="button" id="newOsBtn" ${canWrite('Ordem de Serviço')?'':'disabled'}>+ Nova OS</button></div>
+     <div id="or" class="sc" style="max-height:280px;margin-top:6px"></div>
+     <p class="hint">Clique em uma OS para programar, iniciar execução, registrar laudo ou encerrar.</p>`,
+    [['Fechar']]);
+  o.querySelector('#newOsBtn').onclick=()=>{o.close();abrirOS()};
+  const q=o.querySelector('#oq'),r=o.querySelector('#or');
+  const render=()=>{
+    const s=q.value.trim().toLowerCase();
+    const fil=all.filter(({c,os})=>!s||os.num.toLowerCase().includes(s)||c.nome.toLowerCase().includes(s)||(os.uc||'').includes(s)||os.tipo.toLowerCase().includes(s)||os.tec.toLowerCase().includes(s)||os.s.toLowerCase().includes(s));
+    r.innerHTML=tbl(['Nº OS','Agenda','Cliente','Contrato','Serviço','CTO','Técnico','Status'],fil.map(x=>[x.os.num,x.os.ag||x.os.d,x.c.nome,x.os.uc||'—',x.os.tipo,x.os.ctoCod?`${x.os.ctoCod}${x.os.portaReservada?' (Res.)':''}`:'—',x.os.tec,x.os.s]),fil.map((_,idx)=>idx));
+    r.onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const hit=fil[+tr.dataset.i];if(!hit)return;o.close();cur=hit.ci;load();detOS(hit.ci,hit.oi)};
+  };
+  q.oninput=render;render();
+}
+
+function detOS(ci,oi){
+  const c=L[ci],os=c&&c.os&&c.os[oi];if(!os)return;
+  const fechada=os.s==='Encerrada'||os.s==='Cancelada',ew=canWrite('Ordem de Serviço'),btns=[];
+  const reqEquip=!fechada&&ew&&(os.tipo==='Instalação'||os.tipo==='Mudança de Endereço');
+  const ucAlvo=(c.ucs||[]).find(u=>u.uc===os.uc)||null;
+  if(!fechada&&ew){
+    if(os.s==='Programada'){
+      btns.push(['Iniciar Execução',o=>{os.s='Em Execução';os.tec=o.querySelector('#od-tec').value;logCli(c,`OS em execução: ${os.num}`);save();toast(`${os.num} marcada como Em Execução.`)}]);
+    }
+    btns.push(['Encerrar OS',o=>{
+      const laudo=o.querySelector('#od-laudo').value.trim();
+      if(!laudo)return toast('Preencha o laudo técnico para encerrar a OS.',1),o.querySelector('#od-laudo').focus(),false;
+      let eqInfo='';
+      if(reqEquip){
+        const novoSerial=o.querySelector('#od-onu').value.trim().toUpperCase();
+        const novoIp=o.querySelector('#od-ip').value.trim();
+        if(!novoSerial)return toast('Informe ou confirme o Serial ONU para encerrar a OS.',1),o.querySelector('#od-onu').focus(),false;
+        if(!novoIp)return toast('Informe ou confirme o Endereço IP para encerrar a OS.',1),o.querySelector('#od-ip').focus(),false;
+        if(ucAlvo){
+          ucAlvo.med=novoSerial;
+          ucAlvo.lei=novoIp;
+          if(w&&w.cod===c.cod){
+            const wUc=(w.ucs||[]).find(u=>u.uc===ucAlvo.uc);
+            if(wUc){wUc.med=novoSerial;wUc.lei=novoIp}
+          }
+          eqInfo=` [Contrato ${ucAlvo.uc}: ONU ${novoSerial} | IP ${novoIp}]`;
+        }
+      }
+      os.laudo=laudo;os.tec=o.querySelector('#od-tec').value;os.s='Encerrada';
+      if(os.ctoCod){
+        const ctoObj=CTOS.find(x=>x.cod===os.ctoCod);
+        logCli(c,`OS encerrada: ${os.num} (${os.tipo})${eqInfo} — Porta efetivada na ${os.ctoCod}${ctoObj?` (${ctoObj.ocup}/${ctoObj.cap})`:''}`);
+      }else{
+        logCli(c,`OS encerrada: ${os.num} (${os.tipo})${eqInfo}`);
+      }
+      save();
+      if(w&&w.cod===c.cod&&mode==='v')fill();
+      toast(`${os.num} encerrada com sucesso.${eqInfo}`);
+    }]);
+    btns.push(['Cancelar OS',()=>{
+      os.s='Cancelada';
+      const liberou=liberarPortaCto(os,c);
+      logCli(c,`OS cancelada: ${os.num}`);save();
+      toast(`${os.num} cancelada.${liberou?' Porta reservada devolvida à CTO '+os.ctoCod+'.':''}`);
+    }]);
+  }
+  btns.push(['Imprimir OS',()=>window.print()],['Fechar']);
+  const ctoInfo=os.ctoCod?`${os.ctoCod} (${os.portaReservada?'Porta reservada':'Ocupação registrada'})`:'Não vinculada';
+  const equipBox=reqEquip?`
+    <fieldset style="margin-top:8px"><legend>Confirmar Equipamento e Rede do Contrato (${esc(os.uc||'—')})</legend>
+      <div class="r"><label>Serial ONU *:</label><input id="od-onu" class="w2" value="${esc((ucAlvo&&ucAlvo.med)||'')}" placeholder="Ex: ZTEG-C3A1F002"><label>Endereço IP *:</label><input id="od-ip" class="w2" value="${esc((ucAlvo&&ucAlvo.lei)||'')}" placeholder="Ex: 100.64.12.34"></div>
+      <div class="hint">${ucAlvo?'Atualiza diretamente os dados do contrato '+esc(ucAlvo.uc)+' ao encerrar a OS.':'Nenhum contrato vinculado para atualizar ONU/IP.'}</div>
+    </fieldset>`:'';
+  const o=modal(`${esc(os.num)} — ${esc(os.tipo)} (${esc(c.nome)})`,
+    `<div class="r"><label>Abertura:</label><span>${esc(os.d)}</span><label>Agendamento:</label><span>${esc(os.ag||os.d)}</span><label>Contrato:</label><b>${esc(os.uc||'—')}</b><label>Status:</label><span class="tag">${esc(os.s)}</span></div>
+     <div class="r"><label>CTO Vinculada:</label><b>${esc(ctoInfo)}</b><label>Técnico:</label><select id="od-tec" class="f" ${(fechada||!ew)?'disabled':''}>${TECNICOS.map(t=>`<option ${t===os.tec?'selected':''}>${t}</option>`).join('')}</select></div>
+     <div class="r"><label>Endereço:</label><span>${esc([c.log,c.num,c.comp,c.bairro,c.cidade+'/'+c.uf].filter(Boolean).join(', '))}</span></div>
+     ${equipBox}
+     <div class="r"><label>Solicitação / Escopo:</label></div>
+     <div class="boxn">${esc(os.desc)}</div>
+     <div class="r" style="margin-top:8px"><label>Laudo Técnico / Execução:</label></div>
+     <textarea id="od-laudo" rows="3" style="width:100%" ${(fechada||!ew)?'disabled':''} placeholder="Descreva o serviço executado, sinal óptico aferido, MAC/Serial instalado...">${esc(os.laudo||'')}</textarea>`,
+    btns);
+  if(o.querySelector('#od-onu'))o.querySelector('#od-onu').oninput=e=>e.target.value=e.target.value.toUpperCase();
+}
+
+// ===== Faturamento & Financeiro =====
+function fats(c){
+  if(!c.fat){
+    c.fat=[];const t=new Date();
+    (c.ucs||[]).forEach(u=>{
+      const vMensal=calcUcResumo(u).total||r2(parseFloat(String(u.fp||'').replace(',','.'))||99.9);
+      for(let k=3;k>=0;k--){
+        const d=new Date(t.getFullYear(),t.getMonth()-k,10);
+        const pg=k>1||(k===1&&c.sit!=='SUSPENSO');
+        c.fat.push({id:u.uc+'-'+iso(d).slice(0,7),uc:u.uc,ref:pad(d.getMonth()+1)+'/'+d.getFullYear(),venc:iso(d),v:vMensal,st:pg?'Paga':'Aberta',pg:pg?iso(d):''})
+      }
+    });
+    save()
+  }
+  return c.fat
+}
+const stOf=f=>f.st==='Aberta'&&f.venc<iso(new Date())?'Vencida':f.st;
+function enc(f){if(stOf(f)!=='Vencida')return f.v;const dias=Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(f.venc+'T12:00:00'))/864e5));return r2(f.v*1.02+f.v*0.01*dias/30)}
+
+function fatG(n){
+  if(lvl('Faturamento')==='Sem acesso')return toast('Seu perfil não tem acesso ao Faturamento.',1);
+  if(mode!=='v'){toast('Conclua a edição antes de usar o faturamento.',1);return}
+  const c=L[cur];if(!c){toast('Nenhum cliente selecionado.',1);return}
+  const f=fats(c);
+  if(n==='Contas'){const ucs=[...new Set(f.map(x=>x.uc))];modal('Contas — '+esc(c.nome),tbl(['Contrato','Faturas em aberto','Vencidas','Saldo devedor'],ucs.map(u=>{const a=f.filter(x=>x.uc===u&&x.st==='Aberta');return[u,a.length,a.filter(x=>stOf(x)==='Vencida').length,brl(a.reduce((s,x)=>s+enc(x),0))]}),null,[1,2,3]))}
+  else if(n==='Faturas')showFat();
+  else if(n==='Histórico'){modal('Histórico de pagamentos — '+esc(c.nome),tbl(['Ref.','Contrato','Vencimento','Valor','Pago em'],f.filter(x=>x.st==='Paga').map(x=>[x.ref,x.uc,br(x.venc),brl(x.v),br(x.pg)]),null,[3]))}
+  else negoc()
+}
+
+function showFat(){
+  const c=L[cur],f=fats(c),ids=f.map((_,i)=>i).reverse();
+  const o=modal('Faturas — '+esc(c.nome),tbl(['Ref.','Contrato','Vencimento','Valor','Situação'],ids.map(i=>[f[i].ref,f[i].uc,br(f[i].venc),brl(enc(f[i])),stOf(f[i])]),ids,[3])+'<p class="hint">Clique em uma fatura para visualizar a NFCom, registrar pagamento ou emitir a 2ª via.</p>');
+  o.onclick=e=>{const r=e.target.closest('tr[data-i]');if(r){o.close();detFat(+r.dataset.i)}}
+}
+
+function invDoc(i,via2){
+  const c=L[cur],F=fats(c),f=F[i];if(!f)return;
+  const u=(c.ucs||[]).find(x=>x.uc===f.uc)||null,acordo=!u,pago=f.st==='Paga',t=pago?f.v:enc(f);
+  if(via2){f.via=(f.via||0)+1;log('2ª via emitida: fatura '+f.ref+' contrato '+f.uc);save()}
+  let h='7',q='';
+  for(let k=0;k<f.id.length;k++)h=String((+h*31+f.id.charCodeAt(k))%1e10);
+  while(q.length<48){h=String((+h*7919+13)%1e10);q+=h.padStart(10,'0')}
+  q=q.slice(0,48);
+  const bars=[...q].map(d=>`<i style="display:inline-block;height:44px;width:${1+d%3}px;background:#000;margin-right:${1+d%2}px"></i>`).join('');
+  const D=(d0,n)=>{const d=new Date(d0+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+  const fim=D(f.venc,-8),em=D(fim,3),gb=(u&&+u.con)||0;
+  const mj=r2(t-f.v),venc=stOf(f)==='Vencida';
+  const it=[];
+  if(acordo){
+    it.push([f.ref+' — parcelamento de débitos','1',brl(f.v),brl(f.v)]);
+  }else{
+    const resU=calcUcResumo(u);
+    it.push(['Mensalidade — '+u.desc+' ('+u.tensao+')','1',brl(resU.base),brl(resU.base)]);
+    (u.servs||[]).forEach(sv=>it.push(['Serviço adicional: '+sv.nome,'1',brl(sv.valor),brl(sv.valor)]));
+    resU.itensDesc.forEach(dc=>it.push([`Desconto: ${dc.nome}${dc.tipo==='perc'?' ('+dc.valor+'%)':''}`,'1','− '+brl(dc.abat),'− '+brl(dc.abat)]));
+  }
+  if(!pago&&mj>0)it.push(['Multa (2%) e juros (1% a.m.) por atraso','','',brl(mj)]);
+  const tr=acordo?[]:[['ICMS',25],['PIS',0.65],['COFINS',3],['FUST',1],['FUNTTEL',0.5]].map(([n,a])=>[n,brl(f.v),a.toFixed(2).replace('.',',')+'%',brl(r2(f.v*a/100))]);
+  const [ry,rm]=[+f.ref.slice(3),+f.ref.slice(0,2)],MS=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  const hs=[];
+  for(let k=11;k>=0;k--){const d=new Date(ry,(isNaN(rm)?new Date().getMonth():rm-1)-k,1);hs.push([MS[d.getMonth()],k?Math.max(0,Math.round(gb*(0.75+(+q[(k*3)%48])/20))):gb])}
+  const mx=Math.max(1,...hs.map(x=>x[1]));
+  const svg=`<svg viewBox="0 0 264 80" style="width:100%;height:auto">${hs.map((x,k)=>{const hh=x[1]/mx*50;return`<rect x="${k*22+3}" y="${60-hh}" width="16" height="${hh}" fill="${k==11?'#000':'#888'}"/><text x="${k*22+11}" y="70" font-size="6" text-anchor="middle" fill="#000">${x[0]}</text><text x="${k*22+11}" y="${57-hh}" font-size="5.5" text-anchor="middle" fill="#000">${x[1]}</text>`}).join('')}</svg>`;
+  const abertas=F.filter(x=>x.st==='Aberta'&&x.id!==f.id).length;
+  const msg=[pago?'Fatura quitada em '+br(f.pg)+'. Obrigado!':venc?'Fatura vencida: valor atualizado com multa de 2% e juros de 1% ao mês. Após 30 dias de atraso o serviço pode ser suspenso.':'Pague até '+br(f.venc)+' para evitar multa e juros.',abertas?'Constam '+abertas+' outra(s) fatura(s) em aberto neste cadastro.':'',via2?'Esta é a '+f.via+'ª emissão de 2ª via desta fatura.':'','Tributos incluídos no preço. Valores de tributos meramente ilustrativos.','Suporte técnico 24h: 0800 000 0000 — Reclamações: Anatel 1331'].filter(Boolean);
+  const bx='border:1px solid #000;padding:5px;background:#fff';
+  const th=x=>`<th style="font-size:10px">${x}</th>`;
+  const pjInfo=c.tipo==='Pessoa Jurídica'?`${c.fantasia?'<br>Fantasia: '+esc(c.fantasia):''}${c.resp?'<br>Resp. Legal: '+esc(c.resp):''}`:'';
+  modal(via2?'2ª via da fatura':'Visualizar fatura',`<div class="inv">
+  <div style="display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #000;padding-bottom:5px"><div><b style="font-size:20px">CIS</b> <b>Telecom Internet Ltda.</b><br>CNPJ 00.000.000/0001-00 — Insc. Est. 000.00000-00<br>Av. Exemplo, 1000 — Curitiba/PR — CEP 80000-000</div><div style="text-align:right"><b>NOTA FISCAL FATURA DE SERVIÇO DE COMUNICAÇÃO</b><br>NFCom Nº ${q.slice(0,3)}.${q.slice(3,6)}.${q.slice(6,9)} — Série 1<br>Emissão: ${br(em)}${via2?'<br><b>2ª VIA</b>':''}</div></div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:6px;margin-top:6px"><div style="${bx}"><b>${esc(c.nome)}</b>${pjInfo}<br>${esc([c.log,c.num,c.comp].filter(Boolean).join(', '))}<br>${esc(c.bairro)} — CEP ${esc(c.cep)}<br>${esc(c.cidade)}/${esc(c.uf)}<br>${c.tipo==='Pessoa Jurídica'?'CNPJ':'CPF'}: ${esc(c.cpf)}</div>
+  <div style="${bx}">Contrato: <b>${acordo?'—':esc(f.uc)}</b><br>Plano: ${esc(u?u.desc:'—')}<br>Tecnologia: ${esc(u?u.classe:'—')} — ${esc(u?u.tensao:'—')}<br>Ativação: ${esc(u?u.data:'—')}<br>Cliente nº ${esc(c.cod)}</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;margin-top:6px;text-align:center"><div style="${bx}">Mês de referência<br><b style="font-size:16px">${esc(f.ref)}</b></div><div style="${bx}">Vencimento<br><b style="font-size:16px">${br(f.venc)}</b></div><div style="${bx};background:#eee">${pago?'Valor pago':'Total a pagar'}<br><b style="font-size:20px">${brl(t)}</b></div></div>
+  ${acordo?'':`<table style="margin-top:6px"><thead><tr>${['Plano','Tecnologia','Velocidade','Endereço','Bairro','Cidade/UF'].map(th).join('')}</tr></thead><tbody><tr><td>${esc(u.desc)}</td><td>${esc(u.classe)}</td><td>${esc(u.tensao)}</td><td>${esc([c.log,c.num,c.comp].filter(Boolean).join(', '))}</td><td>${esc(c.bairro)}</td><td>${esc(c.cidade+'/'+c.uf)}</td></tr></tbody></table>`}
+  <table style="margin-top:6px"><thead><tr>${['Descrição do serviço / item','Qtd.','Unitário','Total'].map(th).join('')}</tr></thead><tbody>${it.map(r=>`<tr>${r.map((x,k)=>`<td style="font-size:10.5px;${k>1?'text-align:right':''}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  ${tr.length?`<table style="margin-top:6px"><thead><tr>${['Tributo','Base de cálculo','Alíquota','Valor'].map(th).join('')}</tr></thead><tbody>${tr.map(r=>`<tr>${r.map((x,k)=>`<td style="font-size:10.5px;${k>0?'text-align:right':''}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px;margin-top:6px">
+  <div style="${bx}"><b style="font-size:10px">Consumo (GB) — últimos 12 meses</b>${svg}</div>
+  <div style="${bx}"><b style="font-size:10px">Mensagens e avisos</b>${msg.map(m=>`<div style="font-size:10px;margin-top:3px">• ${esc(m)}</div>`).join('')}</div>
+  </div>
+  <div style="margin-top:6px;${bx};display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <div><div style="font-size:10px">Linha digitável / Código de controle: <b>${q.match(/.{1,12}/g).join(' ')}</b></div><div style="margin-top:4px;overflow:hidden;white-space:nowrap">${bars}</div></div>
+  <div style="text-align:right;font-size:10px">Situação: <b>${esc(stOf(f))}</b><br>ID Fatura: ${esc(f.id)}</div>
+  </div>
+  </div>`,[['Imprimir',()=>window.print()],['Fechar']])}
+
+function detFat(i){
+  const c=L[cur],F=fats(c),f=F[i];if(!f)return;
+  const pago=f.st==='Paga',val=pago?f.v:enc(f);
+  const btns=[['Visualizar NFCom',()=>invDoc(i,false)],['2ª Via',()=>invDoc(i,true)]];
+  if(!pago&&canWrite('Faturamento'))btns.unshift(['Registrar Pagamento',()=>{
+    f.st='Paga';f.pg=iso(new Date());log('Pagamento registrado: fatura '+f.ref+' ('+brl(val)+')');save();toast('Fatura '+f.ref+' marcada como paga.');
+  }]);
+  btns.push(['Fechar']);
+  modal('Detalhes da fatura — '+esc(c.nome),
+    `<div class="r"><label>Referência:</label><b>${esc(f.ref)}</b><label>Contrato:</label><b>${esc(f.uc)}</b></div>
+     <div class="r"><label>Vencimento:</label><span>${br(f.venc)}</span><label>Situação:</label><b>${esc(stOf(f))}</b></div>
+     <div class="r"><label>Valor base:</label><span>${brl(f.v)}</span><label>Valor atualizado:</label><b>${brl(val)}</b></div>`,btns);
+}
+
+function negoc(){
+  if(!canWrite('Faturamento'))return toast('Seu perfil não tem permissão para negociar débitos.',1);
+  const c=L[cur],F=fats(c),ab=F.filter(x=>x.st!=='Paga');
+  if(!ab.length)return toast('Cliente não possui faturas em aberto para negociar.');
+  const tot=r2(ab.reduce((s,x)=>s+enc(x),0));
+  modal('Negociação de débitos — '+esc(c.nome),
+    `<p>Total em aberto/vencido: <b>${brl(tot)}</b> (${ab.length} fatura(s)).</p>
+     <div class="r"><label>Parcelas:</label><select id="np"><option value="1">1x (${brl(tot)})</option><option value="2">2x (${brl(r2(tot/2))})</option><option value="3">3x (${brl(r2(tot/3))})</option></select></div>`,
+    [['Confirmar acordo',o=>{
+      const p=+o.querySelector('#np').value,vParc=r2(tot/p),d=new Date();d.setDate(d.getDate()+5);
+      ab.forEach(x=>{x.st='Paga';x.pg=iso(new Date())});
+      for(let k=0;k<p;k++){const dt=new Date(d.getFullYear(),d.getMonth()+k,d.getDate());F.push({id:'AC-'+Date.now()+'-'+k,uc:'ACORDO',ref:pad(dt.getMonth()+1)+'/'+dt.getFullYear(),venc:iso(dt),v:vParc,st:'Aberta',pg:''})}
+      log('Acordo firmado em '+p+'x de '+brl(vParc));save();toast('Acordo registrado com sucesso.');
+    }],['Cancelar']]);
+}
+
+function allFaturas(){
+  const items=[];
+  L.forEach((c,ci)=>{
+    (fats(c)||[]).forEach((f,fi)=>items.push({ci,fi,c,f,st:stOf(f),val:enc(f)}));
+  });
+  return items;
+}
+
+function finTela(tipo){
+  if(lvl('Financeiro')==='Sem acesso')return toast('Seu perfil não tem acesso ao Financeiro.',1);
+  const all=allFaturas();
+  const pagos=all.filter(x=>x.f.st==='Paga');
+  const debitos=all.filter(x=>x.f.st!=='Paga');
+  const totRecebido=r2(pagos.reduce((s,x)=>s+x.f.v,0));
+  const totDebitos=r2(debitos.reduce((s,x)=>s+x.val,0));
+  const mrr=r2(L.reduce((acc,c)=>acc+(c.ucs||[]).filter(u=>u.sit==='ATIVO').reduce((s,u)=>s+calcUcResumo(u).total,0),0));
+
+  if(tipo==='Recebimentos'){
+    const porCob={};
+    L.forEach(c=>(c.ucs||[]).filter(u=>u.sit==='ATIVO').forEach(u=>{const k=u.tar||'Boleto';porCob[k]=r2((porCob[k]||0)+calcUcResumo(u).total)}));
+    modal('Financeiro — Recebimentos Consolidados',
+      `<div class="kpis">
+        <div class="kpi"><small>Total Recebido (Histórico)</small><b>${brl(totRecebido)}</b></div>
+        <div class="kpi"><small>Em Aberto / Vencido</small><b>${brl(totDebitos)}</b></div>
+        <div class="kpi"><small>Receita Mensal Recorrente (MRR)</small><b>${brl(mrr)}</b></div>
+       </div>
+       <fieldset><legend>Previsão Mensal por Forma de Cobrança (Contratos Ativos)</legend>`+
+       tbl(['Forma de Cobrança','Receita Mensal Prevista'],Object.entries(porCob).map(([k,v])=>[k,brl(v)]),null,[1])+
+       `</fieldset>`,[['Imprimir',()=>window.print()],['Fechar']]);
+    return;
+  }
+
+  const isDeb=tipo==='Débitos';
+  const base=isDeb?debitos:pagos;
+  const o=modal(`Financeiro — ${tipo} (${brl(isDeb?totDebitos:totRecebido)})`,
+    `<div class="kpis">
+      <div class="kpi"><small>Registros (${tipo})</small><b>${base.length}</b></div>
+      <div class="kpi"><small>Total ${tipo}</small><b>${brl(isDeb?totDebitos:totRecebido)}</b></div>
+     </div>
+     <div class="r"><label>Filtrar:</label><input id="fq" class="f" placeholder="Cliente, CPF/CNPJ, contrato, referência ou situação..."></div>
+     <div id="fr" class="sc" style="max-height:260px;margin-top:6px"></div>
+     <p class="hint">Clique em uma linha para abrir o cadastro do cliente correspondente.</p>`,
+    [['Imprimir',()=>window.print()],['Fechar']]);
+
+  const q=o.querySelector('#fq'),r=o.querySelector('#fr');
+  const render=()=>{
+    const s=q.value.trim().toLowerCase(),d=dg(s);
+    const fil=base.filter(x=>!s||x.c.nome.toLowerCase().includes(s)||(d&&dg(x.c.cpf).includes(d))||String(x.f.uc).includes(s)||x.f.ref.includes(s)||x.st.toLowerCase().includes(s));
+    const cols=isDeb?['Cliente','Contrato','Ref.','Vencimento','Situação','Valor Atualizado']:['Cliente','Contrato','Ref.','Pago em','Valor Pago'];
+    const rows=fil.map(x=>isDeb?[x.c.nome,x.f.uc,x.f.ref,br(x.f.venc),x.st,brl(x.val)]:[x.c.nome,x.f.uc,x.f.ref,br(x.f.pg)||br(x.f.venc),brl(x.f.v)]);
+    r.innerHTML=tbl(cols,rows,fil.map((_,idx)=>idx),isDeb?[5]:[4]);
+    r.onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const hit=fil[+tr.dataset.i];if(!hit)return;o.close();cur=hit.ci;load();toast('Cliente selecionado: '+hit.c.nome)};
+  };
+  q.oninput=render;render();
+}
+
+// ===== Módulo Relatórios Imprimíveis =====
+function relTela(tipo){
+  if(lvl('Relatórios')==='Sem acesso')return toast('Seu perfil não tem acesso aos Relatórios.',1);
+  if(tipo==='Gerenciais'){
+    const totCli=L.length;
+    const ativosCli=L.filter(c=>c.sit==='ATIVO').length;
+    const suspCli=L.filter(c=>c.sit==='SUSPENSO').length;
+    const allUcs=L.flatMap(c=>c.ucs||[]);
+    const ucsAtivos=allUcs.filter(u=>u.sit==='ATIVO').length;
+    const mrr=r2(allUcs.filter(u=>u.sit==='ATIVO').reduce((s,u)=>s+calcUcResumo(u).total,0));
+    const inad=r2(allFaturas().filter(x=>x.st==='Vencida').reduce((s,x)=>s+x.val,0));
+    const porPlano={};
+    allUcs.forEach(u=>{const k=u.desc||'Sem plano';if(!porPlano[k])porPlano[k]={q:0,a:0,m:0};porPlano[k].q++;if(u.sit==='ATIVO'){porPlano[k].a++;porPlano[k].m=r2(porPlano[k].m+calcUcResumo(u).total)}});
+    modal('Relatório Gerencial — CIS Provedor',
+      `<div class="inv">
+        <div style="border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between">
+          <div><b style="font-size:16px">RELATÓRIO GERENCIAL DE CARTEIRA E RECEITA</b><br>CIS Telecom Internet Ltda. — Base: Strong_provedor</div>
+          <div style="text-align:right;font-size:11px">Emitido em: <b>${now()}</b><br>Por: ${esc((SES&&SES.login)||'admin')}</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>Clientes (Ativos / Susp. / Total)</small><b>${ativosCli} / ${suspCli} / ${totCli}</b></div>
+          <div class="kpi"><small>Contratos Ativos</small><b>${ucsAtivos} de ${allUcs.length}</b></div>
+          <div class="kpi"><small>Receita Mensal Líquida</small><b>${brl(mrr)}</b></div>
+          <div class="kpi"><small>Inadimplência Atual</small><b>${brl(inad)}</b></div>
+        </div>
+        <b style="display:block;margin:6px 0 4px">Consolidado por Plano (com Serviços e Descontos)</b>`+
+        tbl(['Plano','Contratos','Ativos','Receita Mensal (Ativos)'],Object.entries(porPlano).map(([k,v])=>[k,v.q,v.a,brl(v.m)]),null,[1,2,3])+
+      `</div>`,[['Imprimir Relatório',()=>window.print()],['Fechar']]);
+    return;
+  }
+
+  const pendAt=[];
+  const pendOS=[];
+  L.forEach(c=>{
+    (c.atend||[]).filter(a=>a.s!=='Encerrado').forEach(a=>pendAt.push([a.p,a.d,c.nome,a.uc||'—',a.a,a.area||'Atendimento N1',fmtPrazo(a.prazo),a.s]));
+    (c.os||[]).filter(o=>o.s!=='Encerrada'&&o.s!=='Cancelada').forEach(o=>pendOS.push([o.num,o.ag||o.d,c.nome,o.tipo,o.tec,o.s]));
+  });
+  modal('Relatório Operacional — Atendimentos e OS em Aberto',
+    `<div class="inv">
+      <div style="border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between">
+        <div><b style="font-size:16px">RELATÓRIO OPERACIONAL (ATENDIMENTOS E OS)</b><br>CIS Telecom Internet Ltda. — Base: Strong_provedor</div>
+        <div style="text-align:right;font-size:11px">Emitido em: <b>${now()}</b><br>Por: ${esc((SES&&SES.login)||'admin')}</div>
+      </div>
+      <b style="display:block;margin:6px 0 4px">Atendimentos Pendentes (${pendAt.length})</b>`+
+      tbl(['Protocolo','Data','Cliente','Contrato','Assunto','Área','Prazo','Status'],pendAt)+
+      `<b style="display:block;margin:10px 0 4px">Ordens de Serviço em Aberto (${pendOS.length})</b>`+
+      tbl(['Nº OS','Agenda','Cliente','Serviço','Técnico','Status'],pendOS)+
+    `</div>`,[['Imprimir Relatório',()=>window.print()],['Fechar']]);
+}
+
+function applyPerm(){
+  const cl=lvl('Cadastro'),locked=!SES||cl==='Sem acesso';
+  $('body').classList.toggle('lkb',locked);
+  $('nacc').style.display=locked?'block':'none';
+  if($('su'))$('su').textContent=(SES&&SES.login)||'desconectado';
+  if($('sp'))$('sp').textContent=(SES&&SES.perfil)||'SEM SESSÃO';
+  setMode(mode);
+}
+
+function loginUI(){
+  modal('Acesso ao sistema — CIS Provedor',
+    `<div class="r"><label>Usuário:</label><input id="lu" value="${esc((SES&&SES.login)||'admin')}" class="f"></div>
+     <div class="r"><label>Senha:</label><input id="ls" type="password" class="f" placeholder="Digite sua senha"></div>
+     <p class="hint">Contas padrão: <b>admin</b> / <b>admin123</b> (ADMIN) ou <b>jsilva</b> / <b>1234</b> (ATENDIMENTO).</p>`,
+    [['Entrar',o=>{
+      const u=o.querySelector('#lu').value.trim().toLowerCase(),s=o.querySelector('#ls').value;
+      const found=USERS.find(x=>x.login===u);
+      if(!found||found.senha!==s)return toast('Usuário ou senha inválidos.',1),o.querySelector('#ls').focus(),false;
+      if(!found.ativo)return toast('Este usuário está inativo. Contate o ADMIN.',1),false;
+      SES={login:found.login,nome:found.nome,perfil:found.perfil};
+      try{sessionStorage.setItem('cis_ses',JSON.stringify(SES))}catch(e){}
+      alog('Login efetuado');applyPerm();toast(`Bem-vindo, ${found.nome} (${found.perfil}).`);
+    }]]);
+}
+
+function go(grp,item){
+  if(!SES)return loginUI();
+  if(grp==='Faturamento')return fatG(item);
+  if(grp==='Financeiro')return finTela(item);
+  if(grp==='Relatórios')return relTela(item);
+  if(grp==='Atendimento'){
+    if(item==='Abrir Atendimento')return abrirAtend();
+    if(item==='Consultar Protocolo')return consultarProtocolo(false);
+    if(item==='Histórico')return historicoAtendCli();
+    if(item==='Pendências')return consultarProtocolo(true);
+  }
+  if(grp==='Serviços')return abrirOS(item);
+  if(grp==='Ordem de Serviço'){
+    if(item==='Abrir OS')return abrirOS();
+    if(item==='Consultar OS')return listarOS();
+    if(item==='Programação')return listarOS('Programada');
+    if(item==='Execução')return listarOS('Em Execução');
+    if(item==='Encerramento')return listarOS('Encerrada');
+  }
+  if(grp==='Administração'){
+    if(item==='Usuários')return adminUsu();
+    if(item==='Perfis')return adminPerm('ATENDIMENTO');
+    if(item==='Permissões')return adminPerm('ATENDIMENTO');
+    if(item==='CTOs e Faixas de CEP')return adminCtos();
+    if(item==='Catálogo de Serviços e Descontos')return adminCatalogo();
+    if(item==='Cor do Sistema')return abrirSeletorCor();
+    if(item==='Exportar Backup JSON')return exportBackupJSON();
+    if(item==='Importar Backup JSON')return importBackupJSON();
+    if(item==='Auditoria'){
+      if(lvl('Administração')==='Sem acesso')return toast('Seu perfil não tem acesso à Auditoria.',1);
+      return modal('Auditoria do sistema',tbl(['Data/Hora','Usuário','Ação'],logA.map(x=>[x.h,x.u,x.a])));
+    }
+  }
+  if(item==='Busca de CEP')return $('cepB').click();
+  if(item==='Contratos')return setTab(4);
+  if(item==='Endereço')return setTab(1);
+  if(item==='Telefones')return setTab(2);
+  if(item==='Contato'||item==='Contatos')return setTab(3);
+  if(item==='Pessoa Física')return setTipoPessoa('Pessoa Física',true);
+  if(item==='Pessoa Jurídica')return setTipoPessoa('Pessoa Jurídica',true);
+  if(item==='Cliente')return setTab(0);
+  toast('Módulo '+grp+' — '+item+' selecionado.');
+}
+
+$('cepB').onclick=async()=>{
+  const cep=dg($('cep').value);
+  if(cep.length!==8)return toast('Informe um CEP válido com 8 dígitos.',1);
+  try{
+    const r=await fetch(`https://viacep.com.br/ws/${cep}/json/`),d=await r.json();
+    if(d.erro)return toast('CEP não encontrado.',1);
+    $('log').value=(d.logradouro||'').toUpperCase();
+    $('bairro').value=(d.bairro||'').toUpperCase();
+    $('cidade').value=(d.localidade||'').toUpperCase();
+    if(d.uf)$('uf').value=d.uf;
+    toast('Endereço preenchido via ViaCEP.');
+  }catch(e){toast('Sem conexão com o ViaCEP; preencha manualmente.',1)}
+};
+
+function load(){
+  if(!L.length){w={cod:'0000000001',sit:'ATIVO',tipo:'Pessoa Física',fantasia:'',resp:'',uf:'PR',ucs:[],atend:[],os:[],hist:[]};cur=0;ucS=0;fill();return}
+  cur=Math.min(Math.max(0,cur),L.length-1);
+  w=cp(L[cur]);ucS=0;fill();setTab(tab);
+}
+
+function tick(){const d=new Date();$('dt').textContent=pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();$('clk').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+setCorTema(corAtual,false);
+tick();setInterval(tick,1000);load();applyPerm();
+</script></body></html>
